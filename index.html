@@ -7,29 +7,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Noto Sans Kannada',sans-serif;background:radial-gradient(ellipse at center,#263147 0%,#0b1220 80%);color:#1d2433;height:100vh;overflow:hidden;font-size:16px}
-  .stage{position:fixed;inset:12px 0 56px 0;display:flex;align-items:center;justify-content:center}
+  body{margin:0;font-family:'Noto Sans Kannada',sans-serif;background:radial-gradient(ellipse at center,#263147 0%,#0b1220 78%);color:#1d2433;height:100vh;overflow:hidden;font-size:16px}
+  .stage{position:fixed;inset:30px 0 58px 0;display:flex;align-items:center;justify-content:center}
   .book{position:relative;width:760px;height:920px;transform-origin:center center;display:flex;transition:transform .45s ease}
   .book.open{width:1520px}
-  .pg{width:760px;height:100%;background:#fbf7ee;border:2px solid #c9a24a;border-radius:8px;padding:26px 34px 44px;position:relative;overflow:hidden;display:none;flex-direction:column;word-break:break-word;overflow-wrap:anywhere}
+  .book::before{content:"";position:absolute;inset:-12px -12px -12px -16px;background:linear-gradient(90deg,#091830,#132c54 6%,#0f294a);border:3px solid #c9a24a;border-radius:10px 14px 14px 10px;box-shadow:0 36px 72px rgba(0,0,0,.58);z-index:-1}
+  .book.open::after{content:"";position:absolute;left:748px;top:-12px;bottom:-12px;width:24px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.36),rgba(0,0,0,0));z-index:50;pointer-events:none}
+  .pg{width:760px;height:100%;background:linear-gradient(90deg,#e9e1cf 0,#fbf7ee 3.5%,#fbf7ee 97%,#f3ecdc 100%);border-radius:3px 8px 8px 3px;padding:26px 34px 44px 38px;position:relative;overflow:hidden;display:none;flex-direction:column;word-break:break-word;overflow-wrap:anywhere}
+  .pg.lp{background:linear-gradient(270deg,#e9e1cf 0,#fbf7ee 3.5%,#fbf7ee 97%,#f3ecdc 100%);border-radius:8px 3px 3px 8px;padding:26px 38px 44px 34px}
+  .pg:not(.cover)::before{content:"";position:absolute;inset:10px 12px 10px 18px;border:1.5px solid rgba(201,162,74,.7);border-radius:4px;pointer-events:none;box-shadow:inset 0 0 0 3px #fbf7ee,inset 0 0 0 4px rgba(201,162,74,.32)}
+  .pg.lp:not(.cover)::before{inset:10px 18px 10px 12px}
   .pg.active{display:flex}
-  .pg.cover{background:radial-gradient(ellipse at 40% 30%,#1b3f73 0%,#0f294a 55%,#091830 100%);color:#fff;text-align:center;justify-content:space-between;padding:36px}
-  .cov-in{display:flex;flex-direction:column;justify-content:space-between;height:100%;border:3px double #d8b45c;border-radius:8px;padding:26px}
-  .gov{color:#f6deaa;font-weight:700;font-size:19px;margin:0}
-  .inst{color:#dbeafe;font-weight:700;font-size:17px;margin:6px 0 0}
-  .dept{color:#ffe7b0;font-size:17px;margin:4px 0 0}
-  .pg.cover h1{font-family:'Merriweather','Noto Sans Kannada',serif;font-size:42px;color:#f3d58c;margin:0;line-height:1.25}
-  .sub{font-size:18px;color:#ffe7b0;margin:12px 0}
-  .rule{width:130px;height:3px;background:#c9a24a;margin:12px auto}
-  .cov-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .cov-tags span{background:rgba(255,255,255,.12);border:1px solid #c9a24a;padding:7px 15px;border-radius:999px;font-size:15px}
-  .cov-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;text-align:left;gap:12px}
-  .cov-foot small{display:block;color:#dbeafe;font-size:13px}
-  .cov-foot strong{color:#f3d58c;font-size:18px}
-  .cov-yr{background:#c9a24a;color:#091830;font-weight:800;padding:8px 14px;border-radius:6px;font-size:15px}
-  .cov-open{background:#f3d58c;color:#091830;border:0;font-weight:800;padding:9px 16px;border-radius:6px;font-size:15px;cursor:pointer;font-family:inherit}
-  .rh{display:flex;justify-content:space-between;font-size:14px;color:#7a5a17;border-bottom:1px solid #e4dccb;padding-bottom:5px;margin-bottom:10px}
-  h2{font-size:22px;color:#0f294a;margin:0 0 12px;border-bottom:2px solid #e4dccb;padding-bottom:6px;line-height:1.3}
+  .pg.cover{background:radial-gradient(ellipse at 40% 30%,#1b3f73 0%,#0f294a 50%,#091830 100%);color:#fff;text-align:center;justify-content:space-between;padding:34px 40px;cursor:pointer}
+  .cov-in{display:flex;flex-direction:column;justify-content:space-between;height:100%;border:3px double #d8b45c;box-shadow:inset 0 0 0 8px rgba(216,180,92,.18);border-radius:6px;padding:24px}
+  .gov{color:#f6deaa;font-weight:700;font-size:18px;margin:0}
+  .inst{color:#dbeafe;font-weight:700;font-size:16px;margin:5px 0 0;letter-spacing:.03em;text-transform:uppercase}
+  .dept{color:#ffe7b0;font-size:16px;margin:4px 0 0}
+  .pg.cover h1{font-family:'Merriweather','Noto Sans Kannada',serif;font-size:40px;color:#f3d58c;margin:0;line-height:1.25;text-shadow:0 2px 0 #091830}
+  .sub{font-size:18px;color:#ffe7b0;margin:10px 0}
+  .rule{width:140px;height:3px;background:#c9a24a;margin:10px auto}
+  .bp-card{width:100%;background:rgba(255,255,255,.96);border:1px solid #cbd5e1;border-radius:8px;padding:10px;color:#334155}
+  .bp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center}
+  .bp-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+  .bp-cell svg{width:84px;height:70px}
+  .bp-cell span{font-size:11.5px;font-weight:600;line-height:1.25}
+  .svg-box{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;margin-bottom:8px}
+  .svg-box svg{width:100%;height:auto;display:block}
+  .svg-cap{margin:4px 0 0;font-size:11.5px;color:#64748b;text-align:center}
+  .cov-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.22);padding-top:14px;text-align:left;gap:12px}
+  .cov-foot small{display:block;color:#dbeafe;font-size:12px}
+  .cov-foot strong{color:#f3d58c;font-size:20px}
+  .cov-yr{background:rgba(255,255,255,.1);border:1px solid #c9a24a;color:#fff;font-weight:700;padding:6px 12px;border-radius:6px;font-size:14px}
+  .cov-open{background:#c9a24a;color:#091830;border:0;font-weight:800;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;font-family:inherit}
+  .rh{display:flex;justify-content:space-between;font-size:13.5px;color:#7a5a17;border-bottom:1px solid #e4dccb;padding-bottom:5px;margin-bottom:10px}
+  h2{font-size:22px;color:#0f294a;margin:0 0 10px;border-bottom:2px solid #e4dccb;padding-bottom:6px;line-height:1.3}
   h3{font-size:16px;color:#0f294a;margin:0 0 5px}
   .toc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
   .toc button{width:100%;display:flex;align-items:baseline;gap:8px;background:transparent;border:0;padding:6px 8px;cursor:pointer;text-align:left;font-family:inherit;font-size:17px;border-radius:6px}
@@ -41,7 +52,7 @@
   .card{background:#fff;border:1px solid #e4dccb;border-top:3.5px solid #0f294a;border-radius:8px;padding:11px 14px;font-size:15px;line-height:1.45}
   .card.c2{border-top-color:#1e3a8a}.card.c3{border-top-color:#b45309}
   .card ul{margin:0;padding-left:18px}.card li{margin:3px 0}.card p{margin:4px 0 0}
-  .flow,.steps{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:7px}
+  .flow,.steps{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px}
   .flow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .steps li,.flow li{background:#fff;border:1px solid #e4dccb;border-left:3.5px solid #0f294a;border-radius:7px;padding:8px 12px 8px 44px;position:relative;font-size:15px;line-height:1.42;counter-increment:st}
   .flow li{border-left:1px solid #e4dccb;border-top:3px solid #1e3a8a;padding-left:48px}
@@ -54,20 +65,33 @@
   table{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px}
   th,td{border:1px solid #d6cebe;padding:6px 9px;text-align:left}
   th{background:#0f294a;color:#fff}
-  .warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;color:#78350f;margin-bottom:10px}
+  .warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:600;color:#78350f;margin-bottom:8px}
   .badge{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:1px 8px;border-radius:4px;font-size:13px;font-weight:700}
   .chk-item{background:#fff;border:1px solid #e4dccb;border-radius:8px;padding:8px 11px;font-size:14.5px;display:flex;align-items:flex-start;gap:8px;cursor:pointer}
-  .pno{position:absolute;bottom:12px;right:26px;font-weight:700;color:#8a6a2a;font-size:15px}
-  .lp .pno{right:auto;left:26px}
-  .prep{position:absolute;bottom:13px;left:34px;font-size:13px;font-weight:600;color:#6b5324}
-  .lp .prep{left:auto;right:34px}
-  .nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(9,24,48,.94);border:1px solid #c9a24a;padding:7px 18px;border-radius:999px;color:#fff;font-size:14px}
-  .nav button{background:#c9a24a;color:#091830;border:0;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
-  @media(max-width:900px){body{overflow:auto;height:auto;font-size:16px}.stage{position:static;padding:10px 10px 68px}.book,.book.open{width:100%!important;height:auto!important;transform:none!important;display:block}.pg{width:100%;height:auto;overflow:visible}.grid2,.grid3,.flow,.metrics{grid-template-columns:1fr}}
+  .pno{position:absolute;bottom:12px;right:28px;font-weight:700;color:#8a6a2a;font-size:15px}
+  .lp .pno{right:auto;left:28px}
+  .prep{position:absolute;bottom:13px;left:36px;font-size:13px;font-weight:600;color:#6b5324}
+  .lp .prep{left:auto;right:36px}
+  .side-arr{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:72px;border-radius:10px;background:rgba(15,41,74,.78);border:1px solid rgba(201,162,74,.55);color:#fff;font-size:22px;cursor:pointer;z-index:70;display:flex;align-items:center;justify-content:center}
+  .side-arr:disabled{opacity:.25;cursor:default}
+  .side-arr.prev{left:12px}.side-arr.next{right:12px}
+  .nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100vw - 24px);display:flex;align-items:center;gap:6px;background:rgba(9,24,48,.94);border:1px solid rgba(201,162,74,.5);padding:6px 10px;border-radius:999px;color:#fff;font-size:12px;z-index:80}
+  .nav-chaps{display:flex;align-items:center;gap:3px;overflow-x:auto;max-width:56vw;scrollbar-width:none}
+  .nav-chaps::-webkit-scrollbar{display:none}
+  .chap-btn{background:transparent;color:#e2e8f0;border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+  .chap-btn:hover{background:rgba(255,255,255,.12)}
+  .chap-btn.on{background:#c9a24a;color:#091830;font-weight:700}
+  .nav-step{background:transparent;color:#fff;border:0;border-radius:999px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:12px;white-space:nowrap}
+  .nav-step:hover{background:rgba(255,255,255,.12)}
+  .prog{width:54px;height:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}
+  .prog i{display:block;height:100%;background:#c9a24a;width:0;transition:width .2s}
+  @media(max-width:900px){body{overflow:auto;height:auto;font-size:16px}.stage{position:static;padding:10px 10px 68px}.book,.book.open{width:100%!important;height:auto!important;transform:none!important;display:block}.book::before,.book.open::after,.side-arr{display:none}.pg,.pg.lp{width:100%;height:auto;overflow:visible;padding:20px 18px 36px;border-radius:8px}.bp-grid,.grid2,.grid3,.flow,.metrics{grid-template-columns:1fr}.prep{position:static;margin-top:10px;display:block}.nav-chaps{max-width:44vw}}
 </style>
 </head>
 <body>
-<div class="stage"><div class="book" id="book"><section class="pg cover" data-chap="ಮುಖಪುಟ">
+<button type="button" class="side-arr prev" id="arrPrev" onclick="step(-1)">◀</button>
+<button type="button" class="side-arr next" id="arrNext" onclick="step(1)">▶</button>
+<div class="stage"><div class="book" id="book"><section class="pg cover" data-chap="ಮುಖಪುಟ" onclick="if(event.target.tagName!=='BUTTON')step(1)">
       <div class="cov-in">
         <div>
           <p class="gov">ಕರ್ನಾಟಕ ಸರ್ಕಾರ · ತಾಂತ್ರಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ (DTE)</p>
@@ -79,23 +103,90 @@
           <p class="sub">16 ವಾರಗಳ ಕೈಗಾರಿಕಾ ತರಬೇತಿ · 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ವಿದ್ಯಾರ್ಥಿಗಳ ಕೈಪಿಡಿ</p>
           <div class="rule"></div>
         </div>
-        <div class="cov-tags">
-          <span>Engine</span><span>Transmission</span><span>Workshop</span><span>CAD Design</span><span>EV &amp; Diagnostics</span>
-        </div>
+        <div class="bp-card">
+  <div class="bp-grid">
+    <div class="bp-cell">
+      <svg viewBox="0 0 120 100" fill="none" stroke="#0F294A" stroke-width="2">
+        <rect x="26" y="16" width="68" height="16" rx="2" fill="#E2E8F0" stroke="#0F294A"/>
+        <line x1="44" y1="10" x2="44" y2="22" stroke="#1E3A8A" stroke-width="2.5"/>
+        <line x1="76" y1="10" x2="76" y2="22" stroke="#1E3A8A" stroke-width="2.5"/>
+        <circle cx="60" cy="14" r="3" fill="#B45309" stroke="none"/>
+        <rect x="34" y="32" width="52" height="44" rx="2" stroke="#0F294A"/>
+        <rect x="42" y="38" width="36" height="16" rx="2" fill="#DBEAFE" stroke="#1E3A8A"/>
+        <line x1="42" y1="43" x2="78" y2="43" stroke="#1E3A8A" stroke-width="1.2"/>
+        <line x1="60" y1="54" x2="60" y2="74" stroke="#0F294A" stroke-width="3"/>
+        <circle cx="60" cy="78" r="10" fill="#F1F5F9" stroke="#0F294A"/>
+        <circle cx="60" cy="78" r="3.5" fill="#0F294A"/>
+      </svg>
+      <span>ಎಂಜಿನ್ ತಂತ್ರಜ್ಞಾನ (Engine)</span>
+    </div>
+    <div class="bp-cell">
+      <svg viewBox="0 0 120 100" fill="none" stroke="#0F294A" stroke-width="2">
+        <line x1="16" y1="36" x2="104" y2="36" stroke="#64748B" stroke-width="2.5"/>
+        <line x1="16" y1="68" x2="104" y2="68" stroke="#64748B" stroke-width="2.5"/>
+        <rect x="28" y="24" width="12" height="24" rx="1.5" fill="#DBEAFE" stroke="#1E3A8A"/>
+        <rect x="52" y="20" width="14" height="32" rx="1.5" fill="#E2E8F0" stroke="#0F294A"/>
+        <rect x="78" y="26" width="12" height="20" rx="1.5" fill="#DBEAFE" stroke="#1E3A8A"/>
+        <rect x="28" y="54" width="12" height="28" rx="1.5" fill="#E2E8F0" stroke="#0F294A"/>
+        <rect x="52" y="58" width="14" height="20" rx="1.5" fill="#DBEAFE" stroke="#1E3A8A"/>
+        <rect x="78" y="52" width="12" height="32" rx="1.5" fill="#E2E8F0" stroke="#0F294A"/>
+        <path d="M22 14 H98 V88 H22 Z" stroke="#94A3B8" stroke-dasharray="4 3" stroke-width="1.2"/>
+      </svg>
+      <span>ಟ್ರಾನ್ಸ್‌ಮಿಷನ್ (Transmission)</span>
+    </div>
+    <div class="bp-cell">
+      <svg viewBox="0 0 120 100" fill="none" stroke="#0F294A" stroke-width="2">
+        <line x1="20" y1="14" x2="20" y2="88" stroke="#0F294A" stroke-width="3.5"/>
+        <line x1="100" y1="14" x2="100" y2="88" stroke="#0F294A" stroke-width="3.5"/>
+        <line x1="12" y1="88" x2="108" y2="88" stroke="#475569" stroke-width="2"/>
+        <line x1="20" y1="58" x2="36" y2="58" stroke="#B45309" stroke-width="2.5"/>
+        <line x1="100" y1="58" x2="84" y2="58" stroke="#B45309" stroke-width="2.5"/>
+        <path d="M30 48 L36 34 H78 L88 46 H94 V56 H26 V48 Z" fill="#DBEAFE" stroke="#1E3A8A"/>
+        <circle cx="40" cy="56" r="6" fill="#0F294A"/>
+        <circle cx="80" cy="56" r="6" fill="#0F294A"/>
+      </svg>
+      <span>ಕಾರ್ಯಾಗಾರ (Workshop)</span>
+    </div>
+    <div class="bp-cell">
+      <svg viewBox="0 0 120 100" fill="none" stroke="#0F294A" stroke-width="1.6">
+        <rect x="14" y="14" width="92" height="72" rx="3" fill="#EFF6FF" stroke="#93C5FD"/>
+        <path d="M14 34 H106 M14 54 H106 M14 74 H106 M38 14 V86 M62 14 V86 M86 14 V86" stroke="#BFDBFE" stroke-width="0.8"/>
+        <polygon points="60,24 88,38 88,64 60,78 32,64 32,38" fill="#FFFFFF" fill-opacity="0.7" stroke="#1E3A8A" stroke-width="2"/>
+        <line x1="60" y1="24" x2="60" y2="78" stroke="#1E3A8A" stroke-dasharray="3 2"/>
+        <line x1="32" y1="38" x2="88" y2="64" stroke="#1E3A8A" stroke-dasharray="3 2"/>
+        <circle cx="60" cy="51" r="10" stroke="#B45309" stroke-width="1.8"/>
+      </svg>
+      <span>CAD ವಿನ್ಯಾಸ (CAD Design)</span>
+    </div>
+    <div class="bp-cell">
+      <svg viewBox="0 0 120 100" fill="none" stroke="#0F294A" stroke-width="2">
+        <path d="M18 86 V70 L32 52 L54 44" stroke="#0F294A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="52" r="4" fill="#B45309" stroke="none"/>
+        <path d="M54 44 L62 48 M54 44 L62 40" stroke="#1E3A8A" stroke-width="2"/>
+        <rect x="46" y="72" width="60" height="8" rx="3" fill="#E2E8F0" stroke="#475569"/>
+        <path d="M58 64 L64 54 H88 L96 64 H100 V72 H54 V64 Z" fill="#DBEAFE" stroke="#1E3A8A"/>
+        <circle cx="64" cy="72" r="4.5" fill="#0F294A"/>
+        <circle cx="90" cy="72" r="4.5" fill="#0F294A"/>
+      </svg>
+      <span>ವಾಹನ ಉತ್ಪಾದನೆ (Manufacturing)</span>
+    </div>
+  </div>
+</div>
         <div class="cov-foot">
           <div>
-            <small>ಸಿದ್ಧಪಡಿಸಿದವರು (Prepared by)</small>
-            <strong>ASHOK M.G. · Dept. of Automobile Engg.</strong>
+            <small>ಸಿದ್ಧಪಡಿಸಿದವರು (Prepared by):</small>
+            <strong>ASHOK M.G.</strong>
+            <small>Department of Automobile Engineering</small>
           </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <div class="cov-yr">ಶೈಕ್ಷಣಿಕ ವರ್ಷ: 2026-27</div>
-            <button type="button" class="cov-open" onclick="go(1)">ಪುಸ್ತಕ ತೆರೆಯಿರಿ →</button>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="cov-yr">Academic Year: 2026-27</div>
+            <button type="button" class="cov-open" onclick="event.stopPropagation();go(1)">ಪುಸ್ತಕ ತೆರೆಯಿರಿ →</button>
           </div>
         </div>
       </div>
     </section>
 <section class="pg lp" data-chap="ವಿಷಯ ಸೂಚಿ">
-      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ</span><span>ವಿಷಯ ಸೂಚಿ · 1/2</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · ವಾಹನ ತಂತ್ರಜ್ಞಾನ ವಿಭಾಗ</span><span>ವಿಷಯ ಸೂಚಿ · 1/2</span></div>
       <h2>ವಿಷಯ ಸೂಚಿ (ಭಾಗ 1 — ಮೂಲ ನಿಯಮಗಳು &amp; ಕ್ಷೇತ್ರಗಳು)</h2>
       <ol class="toc">
         <li><button type="button" onclick="go(3)"><span class="tn">01</span><span class="tt">ಪರಿಚಯ (Introduction)</span><span class="td"></span><span class="tp">ಪು. 3</span></button></li><li><button type="button" onclick="go(4)"><span class="tn">02</span><span class="tt">ತರಬೇತಿಯ ಉದ್ದೇಶಗಳು (Learning Outcomes)</span><span class="td"></span><span class="tp">ಪು. 4</span></button></li><li><button type="button" onclick="go(5)"><span class="tn">03</span><span class="tt">ಅಧಿಕೃತ DTE ರಚನೆ (16 ವಾರ · 640 ಗಂಟೆ · 400 ಅಂಕ)</span><span class="td"></span><span class="tp">ಪು. 5</span></button></li><li><button type="button" onclick="go(6)"><span class="tn">04</span><span class="tt">16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ತರಬೇತಿಯ ಹಂತಗಳು</span><span class="td"></span><span class="tp">ಪು. 6</span></button></li><li><button type="button" onclick="go(7)"><span class="tn">05</span><span class="tt">ವಿದ್ಯಾರ್ಥಿಗಳ ಅರ್ಹತೆ ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳು</span><span class="td"></span><span class="tp">ಪು. 7</span></button></li><li><button type="button" onclick="go(8)"><span class="tn">06</span><span class="tt">ವಿದ್ಯಾರ್ಥಿಗಳ ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</span><span class="td"></span><span class="tp">ಪು. 8</span></button></li><li><button type="button" onclick="go(9)"><span class="tn">07</span><span class="tt">Automobile Engineering ತರಬೇತಿ ಕ್ಷೇತ್ರಗಳು (A – G ಪಟ್ಟಿ)</span><span class="td"></span><span class="tp">ಪು. 9</span></button></li>
@@ -104,7 +195,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">1</span>
     </section>
 <section class="pg rp" data-chap="ವಿಷಯ ಸೂಚಿ">
-      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ</span><span>ವಿಷಯ ಸೂಚಿ · 2/2</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · ವಾಹನ ತಂತ್ರಜ್ಞಾನ ವಿಭಾಗ</span><span>ವಿಷಯ ಸೂಚಿ · 2/2</span></div>
       <h2>ವಿಷಯ ಸೂಚಿ (ಭಾಗ 2 — OJT, ಪರೀಕ್ಷೆ &amp; ದಾಖಲೆಗಳು)</h2>
       <ol class="toc">
         <li><button type="button" onclick="go(10)"><span class="tn">08</span><span class="tt">OJT-1 ಮಾರ್ಗಸೂಚಿ (ವಾರ 5–8) &amp; ಉದಾಹರಣೆಗಳು</span><span class="td"></span><span class="tp">ಪು. 10</span></button></li><li><button type="button" onclick="go(11)"><span class="tn">09</span><span class="tt">Use Case-1: Engine Overheating (ಭಾಗ 1 &amp; 2)</span><span class="td"></span><span class="tp">ಪು. 11</span></button></li><li><button type="button" onclick="go(13)"><span class="tn">10</span><span class="tt">OJT-2 ಮಾರ್ಗಸೂಚಿ (ವಾರ 9–12) &amp; Use Case-2: Brake System</span><span class="td"></span><span class="tp">ಪು. 13</span></button></li><li><button type="button" onclick="go(16)"><span class="tn">11</span><span class="tt">CIE (240 ಅಂಕ) &amp; SEE (160 ಅಂಕ) ಮೌಲ್ಯಮಾಪನ ಪದ್ಧತಿ</span><span class="td"></span><span class="tp">ಪು. 16</span></button></li><li><button type="button" onclick="go(18)"><span class="tn">12</span><span class="tt">ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು (PPE &amp; Workshop Safety)</span><span class="td"></span><span class="tp">ಪು. 18</span></button></li><li><button type="button" onclick="go(19)"><span class="tn">13</span><span class="tt">Daily Log Book (Format-4) &amp; ಅಧಿಕೃತ ನಮೂನೆಗಳು (1–4)</span><span class="td"></span><span class="tp">ಪು. 19</span></button></li><li><button type="button" onclick="go(21)"><span class="tn">14</span><span class="tt">ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ, FAQ &amp; ಸಮಾರೋಪ</span><span class="td"></span><span class="tp">ಪು. 21</span></button></li>
@@ -118,7 +209,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">2</span>
     </section>
 <section class="pg lp" data-chap="ಪರಿಚಯ">
-      <div class="rh"><span>1. ಪರಿಚಯ</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 1. ಪರಿಚಯ</span><span>2026-27</span></div>
       <h2>1. ಕೈಗಾರಿಕಾ ತರಬೇತಿಯ ಪರಿಚಯ</h2>
       <div class="grid2">
         <div class="card"><h3>ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಎಂದರೇನು?</h3><ul><li>5ನೇ ಸೆಮಿಸ್ಟರ್ ಬೂಟ್‌ಕ್ಯಾಂಪ್ ನಂತರ 6ನೇ ಸೆಮಿಸ್ಟರ್‌ನಲ್ಲಿ 16 ವಾರಗಳ (640 ಗಂಟೆ) ಪ್ರಾಯೋಗಿಕ ತರಬೇತಿ.</li><li>ವಾಹನ ಕ್ಷೇತ್ರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ನೈಜ ಕೈಗಾರಿಕಾ ಅನುಭವ.</li></ul></div>
@@ -128,14 +219,14 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">3</span>
     </section>
 <section class="pg rp" data-chap="ಪರಿಚಯ">
-      <div class="rh"><span>2. ತರಬೇತಿಯ ಉದ್ದೇಶಗಳು</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 2. ಉದ್ದೇಶಗಳು</span><span>2026-27</span></div>
       <h2>2. ತರಬೇತಿಯ ಉದ್ದೇಶಗಳು ಮತ್ತು 6 ಕಲಿಕಾ ಫಲಿತಾಂಶಗಳು</h2>
       <p style="margin:0 0 8px;font-size:15.5px">DTE ಮಾರ್ಗಸೂಚಿಗಳಂತೆ 16 ವಾರಗಳ ತರಬೇತಿಯ ನಂತರ ವಿದ್ಯಾರ್ಥಿಗಳು ಸಾಧಿಸಬೇಕಾದ ಸಾಮರ್ಥ್ಯಗಳು:</p>
       <ol class="flow"><li><strong>ಸೈದ್ಧಾಂತಿಕ ಜ್ಞಾನದ ಅನ್ವಯ (Apply Theoretical Knowledge)</strong><p>ಕೈಗಾರಿಕಾ ತರಬೇತಿಯಲ್ಲಿ ವಹಿಸಲಾದ ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವಾಗ ತರಗತಿಯಲ್ಲಿ ಕಲಿತ ಆಟೋಮೊಬೈಲ್ ಎಂಜಿನಿಯರಿಂಗ್ ಸೈದ್ಧಾಂತಿಕ ಜ್ಞಾನ ಮತ್ತು ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯಗಳನ್ನು ಸಮರ್ಪಕವಾಗಿ ಅನ್ವಯಿಸುವುದು.</p></li><li><strong>ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯಗಳ ಅಭಿವೃದ್ಧಿ (Develop Technical Skills)</strong><p>ನಿರ್ದಿಷ್ಟ ಕಾರ್ಯಾಗಾರ ಉಪಕರಣಗಳು, ಮಾಪನ ಸಾಧನಗಳು, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸ್ಕ್ಯಾನರ್‌ಗಳು, CAD ತಂತ್ರಾಂಶಗಳು ಹಾಗೂ ಪರೀಕ್ಷಾ ಸಲಕರಣೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಮತ್ತು ನಿಖರವಾಗಿ ಬಳಸುವ ಸಾಮರ್ಥ್ಯ ಬೆಳೆಸಿಕೊಳ್ಳುವುದು.</p></li><li><strong>ಮೃದು ಕೌಶಲ್ಯಗಳ ಪ್ರದರ್ಶನ (Demonstrate Soft Skills)</strong><p>ನಿಯೋಜಿತ ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವಾಗ ಸಮಯ ನಿರ್ವಹಣೆ (Time Management), ಧನಾತ್ಮಕ ಮನೋಭಾವ (Positive Attitude) ಮತ್ತು ಪರಿಣಾಮಕಾರಿ ಸಂವಹನ ಕೌಶಲ್ಯಗಳನ್ನು (Communication Skills) ಪ್ರದರ್ಶಿಸುವುದು.</p></li><li><strong>ದೈನಂದಿನ ದಾಖಲೆಗಳ ನಿರ್ವಹಣೆ (Maintain Daily Records)</strong><p>ಪ್ರತಿ ದಿನ ಮಾಡಿದ ಕೆಲಸ, ವೀಕ್ಷಣೆಗಳು, ರೇಖಾಚಿತ್ರಗಳು (Sketches) ಮತ್ತು ತಾಂತ್ರಿಕ ಚರ್ಚೆಗಳನ್ನು Daily Log Book ನಲ್ಲಿ ಕ್ರಮಬದ್ಧವಾಗಿ ದಾಖಲಿಸಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಸಹಿ ಪಡೆಯುವುದು.</p></li><li><strong>ಕೈಗಾರಿಕಾ Use Case ದಾಖಲಾತಿ (Document Industrial Use Cases)</strong><p>ತರಬೇತಿಯ ಅವಧಿಯಲ್ಲಿ ತಾವು ಕೆಲಸ ಮಾಡಿದ ನೈಜ ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗಳು ಅಥವಾ ಕಾರ್ಯಗಳ ಕುರಿತು Use Case-1 ಮತ್ತು Use Case-2 ಗಳನ್ನು ವೈಜ್ಞಾನಿಕವಾಗಿ ಹಾಗೂ ಪ್ರಮಾಣೀಕೃತ ರೂಪದಲ್ಲಿ ದಾಖಲಿಸುವುದು.</p></li><li><strong>ಕೈಗಾರಿಕಾ ಪದ್ಧತಿಗಳ ಅರಿವು (Understand Industrial Practices)</strong><p>ಸಂಸ್ಥೆಯ ರಚನೆ, ದೃಷ್ಟಿ ಮತ್ತು ಧ್ಯೇಯ (Vision &amp; Mission), ಗುಣಮಟ್ಟ ನಿಯಂತ್ರಣ, ಸುರಕ್ಷತಾ ನಿಯಮಗಳು ಮತ್ತು ಉತ್ಪನ್ನ/ಸೇವಾ ಮಾರುಕಟ್ಟೆ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಅರಿತುಕೊಳ್ಳುವುದು.</p></li></ol>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">4</span>
     </section>
 <section class="pg lp" data-chap="16 ವಾರಗಳು">
-      <div class="rh"><span>3. ಅಧಿಕೃತ DTE ರಚನೆ</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 3. ಅಧಿಕೃತ ರಚನೆ</span><span>2026-27</span></div>
       <h2>3. ತರಬೇತಿಯ ಅವಧಿ, ಗಂಟೆಗಳು ಮತ್ತು ಅಂಕಗಳು</h2>
       <div class="metrics">
         <div><strong>16 ವಾರಗಳು</strong><small>6ನೇ ಸೆಮಿಸ್ಟರ್</small></div>
@@ -149,28 +240,28 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">5</span>
     </section>
 <section class="pg rp" data-chap="16 ವಾರಗಳು">
-      <div class="rh"><span>3 &amp; 7. 16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ</span><span>2026-27</span></div>
       <h2>16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ತರಬೇತಿಯ ಹಂತಗಳು</h2>
       <ol class="steps"><li><strong>ಪೂರ್ವಸಿದ್ಧತೆ (ತರಬೇತಿ ಪೂರ್ವ) — ಅರ್ಜಿ, ಕೋರಿಕೆ ಪತ್ರ ಮತ್ತು ಒಪ್ಪಂದ:</strong> Format-1: ವಿದ್ಯಾರ್ಥಿ ತರಬೇತಿ ಅರ್ಜಿ ಸಲ್ಲಿಕೆ (TPO ಗೆ).</li><li><strong>ಹಂತ 1 (ವಾರ 1 – ವಾರ 4) — ಸಂಸ್ಥೆಯ ಪರಿಚಯ ಮತ್ತು ಅಧ್ಯಯನ (Organization Study):</strong> ಮೊದಲ ದಿನ ಸಂಸ್ಥೆಗೆ ಹಾಜರಾಗಿ Orientation ಪಡೆಯುವುದು. <span class="badge">CIE-I ಮೌಲ್ಯಮಾಪನ (4ನೇ ವಾರದ ಅಂತ್ಯ) · 80 ಅಂಕಗಳು</span></li><li><strong>ಹಂತ 2 (ವಾರ 5 – ವಾರ 8) — OJT-1 ಮತ್ತು Use Case-1:</strong> ಆಸಕ್ತಿಯ ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರು ವಹಿಸಿದ ಮೊದಲ ಉದ್ಯೋಗ ಪಾತ್ರದಲ್ಲಿ (OJT-1) ತಾಂತ್ರಿಕ ಕಾರ್ಯನಿರ್ವಹಣೆ. <span class="badge">CIE-II ಮೌಲ್ಯಮಾಪನ (8ನೇ ವಾರದ ಅಂತ್ಯ) · 80 ಅಂಕಗಳು</span></li><li><strong>ಹಂತ 3 (ವಾರ 9 – ವಾರ 12) — OJT-2 ಮತ್ತು Use Case-2:</strong> ಮತ್ತೊಂದು ಹೊಸ ಉದ್ಯೋಗ ಪಾತ್ರ ಅಥವಾ ಸುಧಾರಿತ ತಾಂತ್ರಿಕ ಕಾರ್ಯದಲ್ಲಿ (OJT-2) ಪಾಲ್ಗೊಳ್ಳುವಿಕೆ. <span class="badge">CIE-III ಮೌಲ್ಯಮಾಪನ (12ನೇ ವಾರದ ಅಂತ್ಯ) · 80 ಅಂಕಗಳು</span></li><li><strong>ಹಂತ 4 (ವಾರ 13 – ವಾರ 16 ಮತ್ತು ಅಂತಿಮ ಸಲ್ಲಿಕೆ) — ಉಳಿದ ತರಬೇತಿ ಚಟುವಟಿಕೆಗಳು, ಸಮಗ್ರ ವರದಿ ಮತ್ತು SEE:</strong> 13ರಿಂದ 16ನೇ ವಾರದವರೆಗೆ ಉಳಿದ ತರಬೇತಿ ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ 640 ಗಂಟೆಗಳನ್ನು ತಲುಪುವುದು. <span class="badge">SEE — ಸೆಮಿಸ್ಟರ್ ಅಂತ್ಯ ಪರೀಕ್ಷೆ (ತರಬೇತಿ ಪೂರ್ಣಗೊಂಡ ನಂತರ) · 160 ಅಂಕಗಳು</span></li></ol>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">6</span>
     </section>
 <section class="pg lp" data-chap="ವಿದ್ಯಾರ್ಥಿ ನಿಯಮ">
-      <div class="rh"><span>4. ವಿದ್ಯಾರ್ಥಿಗಳ ಜವಾಬ್ದಾರಿಗಳು</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 4. ವಿದ್ಯಾರ್ಥಿ ನಿಯಮಗಳು</span><span>2026-27</span></div>
       <h2>4. ವಿದ್ಯಾರ್ಥಿಗಳ ಅರ್ಹತೆ ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳು</h2>
       <div class="card" style="margin-bottom:8px"><strong>ಅರ್ಹತೆ:</strong> 5ನೇ ಸೆಮಿಸ್ಟರ್ ಬೂಟ್‌ಕ್ಯಾಂಪ್ ತರಬೇತಿ ಪಡೆದ 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ಆಟೋಮೊಬೈಲ್ ವಿದ್ಯಾರ್ಥಿಗಳು.</div>
       <ol class="steps"><li>ತರಬೇತಿಯ ಮೊದಲ ದಿನದಂದೇ ಸಂಬಂಧಪಟ್ಟ ಕೈಗಾರಿಕಾ ಸಂಸ್ಥೆಗೆ ವರದಿ ಮಾಡಿಕೊಂಡು ಸಂಸ್ಥೆಯ ರಚನೆ, ಉತ್ಪನ್ನ ಮತ್ತು ಕಾರ್ಯತತ್ವವನ್ನು ಅಧ್ಯಯನ ಮಾಡಬೇಕು.</li><li>100% ಹಾಜರಾತಿ ಕಡ್ಡಾಯ; ಅನಿವಾರ್ಯ ರಜೆಗಳಿಗೆ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಪೂರ್ವಾನುಮತಿ ಪಡೆದು ಕಾಲೇಜಿನ Cohort Owner ಅವರಿಗೆ ತಿಳಿಸಬೇಕು.</li><li>ಸಂಸ್ಥೆಯ ಎಲ್ಲಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು (Safety Regulations), PPE ಹಾಗೂ ಶಿಸ್ತಿನ ನಿಯಮಾವಳಿಗಳನ್ನು ತಪ್ಪದೇ ಪಾಲಿಸಬೇಕು.</li><li>ಪ್ರತಿದಿನದ ಚಟುವಟಿಕೆಗಳನ್ನು A4 Daily Log Book ನಲ್ಲಿ ದಾಖಲಿಸಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಸಹಿ ಪಡೆಯಬೇಕು.</li><li>ನಿಯೋಜಿತ OJT-1 ಮತ್ತು OJT-2 ಕಾರ್ಯಗಳಲ್ಲಿ ಸಕ್ರಿಯವಾಗಿ ತೊಡಗಿ Use Case-1 ಹಾಗೂ Use Case-2 ದಾಖಲಿಸಬೇಕು.</li><li>CIE-I (4ನೇ ವಾರ), CIE-II (8ನೇ ವಾರ) ಮತ್ತು CIE-III (12ನೇ ವಾರ) ಮೌಲ್ಯಮಾಪನಗಳನ್ನು ಕ್ರಮವಾಗಿ ಪೂರ್ಣಗೊಳಿಸಬೇಕು.</li><li>ತರಬೇತಿ ನಂತರ Internship Certificate, Evaluation, Student Diary ಮತ್ತು ಅಂತಿಮ ವರದಿಯನ್ನು ಕಾಲೇಜಿಗೆ ಸಲ್ಲಿಸಬೇಕು.</li></ol>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">7</span>
     </section>
 <section class="pg rp" data-chap="ವಿದ್ಯಾರ್ಥಿ ನಿಯಮ">
-      <div class="rh"><span>17. ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 17. ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</span><span>2026-27</span></div>
       <h2>17. ವಿದ್ಯಾರ್ಥಿಗಳ ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</h2>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="card "><h3>ಬೆಳಗ್ಗೆ — ಆಗಮನ ಮತ್ತು ಸಿದ್ಧತೆ (Arrival &amp; Briefing)</h3><ul><li>ನಿಗದಿತ ಸಮಯಕ್ಕಿಂತ 10–15 ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಕಾರ್ಯಾಗಾರ ಅಥವಾ ಘಟಕಕ್ಕೆ ಹಾಜರಾಗುವುದು.</li><li>ಕಡ್ಡಾಯವಾಗಿ ಸುರಕ್ಷತಾ ಶೂಗಳು (Safety Shoes), ಏಪ್ರನ್/ಯೂನಿಫಾರ್ಮ್ ಮತ್ತು ಅಗತ್ಯ PPE ಧರಿಸುವುದು.</li><li>ದೈನಂದಿನ ಲಾಗ್ ಪುಸ್ತಕದಲ್ಲಿ ಆಗಮನದ ಸಮಯ (Time of Arrival) ದಾಖಲಿಸುವುದು.</li></ul></div><div class="card c2"><h3>ಮಧ್ಯಾಹ್ನ — ಪ್ರಾಯೋಗಿಕ ಕಾರ್ಯನಿರ್ವಹಣೆ (Hands-on Execution)</h3><ul><li>ಮೇಲ್ವಿಚಾರಕರ ಅನುಮತಿ ಮತ್ತು ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ವಹಿಸಲಾದ OJT ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವುದು.</li><li>ಉಪಕರಣಗಳ ಬಳಕೆ, ಅಳತೆಗಳು (Measurements), ಟಾರ್ಕ್ ಮೌಲ್ಯಗಳು (Torque Values) ಮತ್ತು ರೋಗನಿರ್ಣಯ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಕರಡು ಪುಸ್ತಕದಲ್ಲಿ ಟಿಪ್ಪಣಿ ಮಾಡಿಕೊಳ್ಳುವುದು.</li><li>ತಾಂತ್ರಿಕ ಸಂದೇಹಗಳನ್ನು ಹಿರಿಯ ತಂತ್ರಜ್ಞರು ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರೊಂದಿಗೆ ಚರ್ಚಿಸಿ ಪರಿಹರಿಸಿಕೊಳ್ಳುವುದು.</li></ul></div><div class="card c3"><h3>ಸಂಜೆ — ದಾಖಲಾತಿ ಮತ್ತು ಸಹಿ (Logging &amp; Sign-off)</h3><ul><li>ದಿನದ ಮುಖ್ಯ ಚಟುವಟಿಕೆಗಳು, ವೀಕ್ಷಣೆಗಳು, ರೇಖಾಚಿತ್ರಗಳು (Sketches) ಮತ್ತು ತಾಂತ್ರಿಕ ಚರ್ಚೆಗಳನ್ನು Daily Log Book ನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯುವುದು.</li><li>ನಿರ್ಗಮನದ ಸಮಯ (Time of Departure) ನಮೂದಿಸಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಟಿಪ್ಪಣಿ ಹಾಗೂ ಸಹಿ ಪಡೆಯುವುದು.</li><li>Use Case-1 ಅಥವಾ Use Case-2 ಗೆ ಅಗತ್ಯವಿರುವ ಕಂಪನಿ-ಅನುಮೋದಿತ ದತ್ತಾಂಶ ಮತ್ತು ಛಾಯಾಚಿತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿಟ್ಟುಕೊಳ್ಳುವುದು.</li></ul></div>
       </div>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">8</span>
     </section>
-<section class="pg lp" data-chap="ತರಬೇತಿ ಕ್ಷೇತ್ರಗಳು">
-      <div class="rh"><span>8. Automobile Engineering ಕ್ಷೇತ್ರಗಳು</span><span>2026-27</span></div>
+<section class="pg lp" data-chap="ಕ್ಷೇತ್ರಗಳು (A–G)">
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 8. ಕ್ಷೇತ್ರಗಳು</span><span>2026-27</span></div>
       <h2>8. ವಾಹನ ತಂತ್ರಜ್ಞಾನ ತರಬೇತಿ ಕ್ಷೇತ್ರಗಳು (ಪಟ್ಟಿ)</h2>
       <ol class="steps">
         <li><strong>A. ವಾಹನ ಉತ್ಪಾದನೆ</strong> <small style="color:#7a5a17">(Automobile Manufacturing)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ನ್ಯೂಮ್ಯಾಟಿಕ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರಿಕ್ ಟಾರ್ಕ್ ರೆಂಚ್‌ಗಳು (DC Nutrunners), ಓವರ್‌ಹೆಡ್ ಕನ್ವೇಯರ್ ಮತ್ತು AGV (Automated Guided Vehicles), ಸ್ಪಾಟ್ ವೆಲ್ಡಿಂಗ್ ಗನ್‌ಗಳು ಮತ್ತು ರೋಬೋಟಿಕ್ ಜಿಗ್ಸ್ (Jigs &amp; Fixtures)</li><li><strong>B. ವಾಹನ ಸೇವೆ ಮತ್ತು ನಿರ್ವಹಣೆ</strong> <small style="color:#7a5a17">(Automobile Service and Maintenance)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಟೂ-ಪೋಸ್ಟ್ ಮತ್ತು ಫೋರ್-ಪೋಸ್ಟ್ ಹೈಡ್ರಾಲಿಕ್ ಲಿಫ್ಟ್‌ಗಳು, OBD-II ಸ್ಕ್ಯಾನರ್, ಕಂಪ್ರೆಷನ್ ಟೆಸ್ಟರ್, ಕೂಲಿಂಗ್ ಸಿಸ್ಟಮ್ ಪ್ರೆಶರ್ ಟೆಸ್ಟರ್, 3D ವೀಲ್ ಅಲೈನ್‌ಮೆಂಟ್ ಯಂತ್ರ ಮತ್ತು ಡಿಜಿಟಲ್ ವೀಲ್ ಬ್ಯಾಲೆನ್ಸರ್</li><li><strong>C. ವಾಹನ ವಿದ್ಯುತ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್</strong> <small style="color:#7a5a17">(Automotive Electrical and Electronics)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಡಿಜಿಟಲ್ ಮಲ್ಟಿಮೀಟರ್, ಕ್ಲ್ಯಾಂಪ್ ಮೀಟರ್ ಮತ್ತು ಆಸಿಲೋಸ್ಕೋಪ್ (Oscilloscope), OEM ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸ್ಕ್ಯಾನರ್ ಮತ್ತು CAN-Bus ಅನಲೈಸರ್, ಬ್ಯಾಟರಿ ಲೋಡ್ ಟೆಸ್ಟರ್ ಮತ್ತು ಹೈಡ್ರೋಮೀಟರ್</li><li><strong>D. ವಿದ್ಯುತ್ ವಾಹನ ತಂತ್ರಜ್ಞಾನ</strong> <small style="color:#7a5a17">(Electric Vehicle Technology (EV))</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> CAT III / CAT IV ಇನ್ಸುಲೇಟೆಡ್ ಹ್ಯಾಂಡ್ ಟೂಲ್ಸ್ (1000V ರೇಟೆಡ್), ಹೈ-ವೋಲ್ಟೇಜ್ ಇನ್ಸುಲೇಷನ್ ರೆಸಿಸ್ಟೆನ್ಸ್ ಟೆಸ್ಟರ್ (Megger) ಮತ್ತು ಥರ್ಮಲ್ ಇಮೇಜಿಂಗ್ ಕ್ಯಾಮೆರಾ, EV ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸಾಫ್ಟ್‌ವೇರ್ ಮತ್ತು BMS ಡೇಟಾ ಲಾಗರ್</li><li><strong>E. ವಾಹನ ವಿನ್ಯಾಸ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್</strong> <small style="color:#7a5a17">(Automobile Design and Engineering (CAD))</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> CAD ವರ್ಕ್‌ಸ್ಟೇಷನ್‌ಗಳು (AutoCAD, SolidWorks, CATIA ತಂತ್ರಾಂಶ ಸಹಿತ), ಡಿಜಿಟಲ್ ವರ್ನಿಯರ್ ಕ್ಯಾಲಿಪರ್, ಮೈಕ್ರೋಮೀಟರ್, ಹೈಟ್ ಗೇಜ್ ಮತ್ತು ರೇಡಿಯಸ್ ಗೇಜ್, 3D ಸ್ಕ್ಯಾನರ್ ಅಥವಾ CMM (Coordinate Measuring Machine) ಡೇಟಾ (ಲಭ್ಯವಿದ್ದಲ್ಲಿ)</li><li><strong>F. ಪರೀಕ್ಷೆ ಮತ್ತು ಗುಣಮಟ್ಟ ನಿಯಂತ್ರಣ</strong> <small style="color:#7a5a17">(Testing and Quality Control)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಎಂಜಿನ್ ಡೈನಮೋಮೀಟರ್ / ಚಾಸಿಸ್ ಡೈನಮೋಮೀಟರ್, 5-ಗ್ಯಾಸ್ ಎಕ್ಸಾಸ್ಟ್ ಅನಲೈಸರ್ ಮತ್ತು ಡೀಸೆಲ್ ಸ್ಮೋಕ್ ಮೀಟರ್, ಗೋ / ನೋ-ಗೋ ಗೇಜ್‌ಗಳು, ಬೋರ್ ಗೇಜ್, ಪ್ರೊಫೈಲ್ ಪ್ರೊಜೆಕ್ಟರ್ ಮತ್ತು CMM</li><li><strong>G. ವಾಹನ ಪೂರಕ ಕೈಗಾರಿಕೆಗಳು</strong> <small style="color:#7a5a17">(Automotive Ancillary Industries)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಇಂಡಕ್ಷನ್ ಫರ್ನೇಸ್, ಗ್ರೀನ್ ಸ್ಯಾಂಡ್ ಮಿಕ್ಸರ್ ಮತ್ತು ಮೋಲ್ಡಿಂಗ್ ಯಂತ್ರಗಳು, CNC ಲೇಥ್, VMC (Vertical Machining Center) ಮತ್ತು ಸಿಲಿಂಡ್ರಿಕಲ್ ಗ್ರೈಂಡರ್, ಹೈಡ್ರಾಲಿಕ್ ಮತ್ತು ಮೆಕ್ಯಾನಿಕಲ್ ಪವರ್ ಪ್ರೆಸ್‌ಗಳು</li>
@@ -178,17 +269,53 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">9</span>
     </section>
 <section class="pg rp" data-chap="OJT-1 &amp; UC-1">
-      <div class="rh"><span>9. OJT-1 ಮಾರ್ಗಸೂಚಿಗಳು</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 9. OJT-1</span><span>2026-27</span></div>
       <h2>9. OJT-1 ಮಾರ್ಗಸೂಚಿಗಳು (ವಾರ 5–8)</h2>
       <div class="card" style="margin-bottom:8px"><strong>ವಿದ್ಯಾರ್ಥಿಗಳ ಮುಖ್ಯ ಗಮನ:</strong> ಸಂಸ್ಥೆಯ ಕಾರ್ಯವೈಖರಿ, ಸುರಕ್ಷತಾ ನಿಯಮಗಳು ಮತ್ತು ಗುಣಮಟ್ಟದ ಮಾನದಂಡಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು. • ನಿಯೋಜಿಸಲಾದ ವಿಭಾಗದ (Assigned Department) ಕಾರ್ಯಹರಿವು, ಉಪಕರಣಗಳು ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡುವುದು. • ಆಯ್ದ ಉದ್ಯೋಗ ಪಾತ್ರಕ್ಕೆ (Job Role) ಸಂಬಂಧಿಸಿದ ದೈನಂದಿನ ತಾಂತ್ರಿಕ ಕರ್ತವ್ಯಗಳನ್ನು ಅರಿತುಕೊಳ್ಳುವುದು.</div>
       <ol class="steps"><li><strong>ವಾಹನ ಎಂಜಿನ್ ಸರ್ವಿಸಿಂಗ್ (Automobile Engine Servicing):</strong> 4-ಸ್ಟ್ರೋಕ್ ಎಂಜಿನ್ ನಿರ್ವಹಣಾ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಟಾರ್ಕ್ ಮಾನದಂಡಗಳ ಪ್ರಾಯೋಗಿಕ ಹಿಡಿತ.</li><li><strong>ವಾಹನ ಟ್ರಾನ್ಸ್‌ಮಿಷನ್ ನಿರ್ವಹಣೆ (Vehicle Transmission Maintenance):</strong> ಕ್ಲಚ್ ಮತ್ತು ಟ್ರಾನ್ಸ್‌ಮಿಷನ್ ಘಟಕಗಳ ಸವೆತ ಗುರುತಿಸುವಿಕೆ ಹಾಗೂ ಜೋಡಣಾ ಕೌಶಲ್ಯ.</li><li><strong>ವಾಹನ ಬಿಡಿಭಾಗಗಳ CAD ಮಾಡೆಲಿಂಗ್ (CAD Modelling of Automobile Components):</strong> ಉತ್ಪಾದನಾ ಮಾನದಂಡಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ನಿಖರವಾದ 2D/3D CAD ರೇಖಾಚಿತ್ರ ತಯಾರಿಸುವ ಸಾಮರ್ಥ್ಯ.</li><li><strong>ವಾಹನ ವಿದ್ಯುತ್ ದೋಷ ನಿವಾರಣೆ (Automobile Electrical Troubleshooting):</strong> ಆಟೋಮೋಟಿವ್ ಸರ್ಕ್ಯೂಟ್ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ವೋಲ್ಟೇಜ್ ಡ್ರಾಪ್ ದೋಷ ಪತ್ತೆ ಕೌಶಲ್ಯ.</li><li><strong>ವಾಹನ ಗುಣಮಟ್ಟ ತಪಾಸಣೆ (Vehicle Quality Inspection):</strong> ಗುಣಮಟ್ಟದ ಮಾನದಂಡಗಳು, ದೋಷ ವರ್ಗೀಕರಣ ಮತ್ತು ತಪಾಸಣಾ ವರದಿ ತಯಾರಿಕೆ ಜ್ಞಾನ.</li></ol>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">10</span>
     </section>
 <section class="pg lp" data-chap="OJT-1 &amp; UC-1">
-      <div class="rh"><span>10. Use Case-1 (ಭಾಗ 1)</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 10. Use Case-1 (1/2)</span><span>2026-27</span></div>
       <h2>10. Use Case-1: ವಾಹನ ಎಂಜಿನ್ ಅತಿಯಾಗಿ ಬಿಸಿಯಾಗುವಿಕೆ (Engine Overheating) – ತಪಾಸಣೆ ಮತ್ತು ದೋಷ ನಿವಾರಣೆ</h2>
       <div class="warn">ಗಮನಿಸಿ: ಕೆಳಗಿನ ಅಂಕಿ-ಅಂಶಗಳು ವಿದ್ಯಾರ್ಥಿಗಳ ತಿಳುವಳಿಕೆಗಾಗಿ ನೀಡಲಾದ ಮಾದರಿ ದತ್ತಾಂಶಗಳಾಗಿವೆ; ಸಲ್ಲಿಕೆಯಲ್ಲಿ ನೈಜ ಕಂಪನಿ ದತ್ತಾಂಶ ಬಳಸಿ.</div>
-      <div class="card c3" style="margin-bottom:10px"><h3>ತಪಾಸಣಾ ಹಂತಗಳು (Cooling System Flow)</h3><ul><li>ರೇಡಿಯೇಟರ್ &amp; ಪ್ರೆಶರ್ ಕ್ಯಾಪ್ ಪರೀಕ್ಷೆ → ಥರ್ಮೋಸ್ಟಾಟ್ ವಾಲ್ವ್ (82°C–95°C) → ವಾಟರ್ ಪಂಪ್ &amp; ಕೂಲಿಂಗ್ ಫ್ಯಾನ್ → ಸಿಲಿಂಡರ್ ಹೆಡ್ ಗ್ಯಾಸ್ಕೆಟ್ ಒತ್ತಡ ಪರೀಕ್ಷೆ.</li></ul></div>
+      <div class="svg-box">
+  <svg viewBox="0 0 720 220" fill="none">
+    <rect x="10" y="10" width="700" height="202" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="48" y="46" width="84" height="126" rx="4" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+    <line x1="62" y1="60" x2="62" y2="158" stroke="#93C5FD" stroke-width="2"/>
+    <line x1="76" y1="60" x2="76" y2="158" stroke="#93C5FD" stroke-width="2"/>
+    <line x1="90" y1="60" x2="90" y2="158" stroke="#93C5FD" stroke-width="2"/>
+    <line x1="104" y1="60" x2="104" y2="158" stroke="#93C5FD" stroke-width="2"/>
+    <line x1="118" y1="60" x2="118" y2="158" stroke="#93C5FD" stroke-width="2"/>
+    <rect x="74" y="32" width="32" height="14" rx="2" fill="#B45309"/>
+    <text x="90" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Pressure Cap (1.1 bar)</text>
+    <text x="90" y="192" text-anchor="middle" font-size="11" font-weight="600" fill="#0F294A">ರೇಡಿಯೇಟರ್ (Radiator)</text>
+    <circle cx="176" cy="112" r="28" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+    <path d="M176 88 V136 M152 112 H200" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="176" cy="112" r="6" fill="#0F294A"/>
+    <text x="176" y="156" text-anchor="middle" font-size="11" fill="#334155">Cooling Fan (95°C ON)</text>
+    <path d="M132 68 H278" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+    <text x="205" y="58" text-anchor="middle" font-size="10" font-weight="600" fill="#DC2626">ಬಿಸಿ ಕೂಲಂಟ್ (Hot Coolant)</text>
+    <rect x="278" y="48" width="110" height="42" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+    <text x="333" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">Thermostat Valve</text>
+    <text x="333" y="81" text-anchor="middle" font-size="10" fill="#92400E">ತೆರೆಯುವಿಕೆ: 82°C</text>
+    <rect x="445" y="44" width="175" height="130" rx="6" fill="#E2E8F0" stroke="#0F294A" stroke-width="2"/>
+    <rect x="468" y="64" width="128" height="44" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+    <text x="532" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0F294A">ಎಂಜಿನ್ ವಾಟರ್ ಜಾಕೆಟ್</text>
+    <text x="532" y="100" text-anchor="middle" font-size="10" fill="#475569">Normal Temp: 85°C–95°C</text>
+    <path d="M388 68 H445" stroke="#DC2626" stroke-width="6"/>
+    <rect x="470" y="126" width="124" height="34" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="532" y="147" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">ECT Sensor → OBD-II</text>
+    <circle cx="333" cy="158" r="22" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="333" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">Pump</text>
+    <text x="333" y="194" text-anchor="middle" font-size="11" fill="#334155">ವಾಟರ್ ಪಂಪ್ (Water Pump)</text>
+    <path d="M445 158 H355" stroke="#0284C7" stroke-width="6"/>
+    <path d="M311 158 H132" stroke="#0284C7" stroke-width="6"/>
+    <text x="220" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#0369A1">ತಂಪಾದ ಕೂಲಂಟ್ (Return)</text>
+  </svg>
+  <p class="svg-cap">Figure 4.1 (ಮಾದರಿ): ಎಂಜಿನ್ ಕೂಲಿಂಗ್ ವ್ಯವಸ್ಥೆಯ ತಪಾಸಣಾ ಬಿಂದುಗಳು — ಥರ್ಮೋಸ್ಟಾಟ್, ಪ್ರೆಶರ್ ಕ್ಯಾಪ್, ಫ್ಯಾನ್ ರಿಲೇ ಮತ್ತು ECT ಸೆನ್ಸರ್</p>
+</div>
       <ol class="steps">
         <li><strong>ಸಮಸ್ಯೆ:</strong> 4-ಸಿಲಿಂಡರ್ ಪ್ಯಾಸೆಂಜರ್ ಕಾರ್ (ಮಾದರಿ ಉದಾಹರಣೆ: 1.2L MPFI ಪೆಟ್ರೋಲ್ ಎಂಜಿನ್, 68,500 ಕಿ.ಮೀ. ಚಲನೆ) 15–20 ನಿಮಿಷಗಳ ಟ್ರಾಫಿಕ್ ಚಾಲನೆಯ ನಂತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಎಂಜಿನ್ ಕೂಲಂಟ್ ತಾಪಮಾನ ಎಚ್ಚರಿಕೆ ...</li>
         <li><strong>ಉಪಕರಣಗಳು:</strong> OBD-II ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸ್ಕ್ಯಾನರ್ (ECT ಸೆನ್ಸರ್ ಲೈವ್ ಡೇಟಾ ಓದಲು), ಕೂಲಿಂಗ್ ಸಿಸ್ಟಮ್ ಪ್ರೆಶರ್ ಟೆಸ್ಟರ್ ಕಿಟ್ (ಅಡಾಪ್ಟರ್ ಸಹಿತ), ಇನ್‌ಫ್ರಾರೆಡ್ (IR) ಥರ್ಮಾಮೀಟರ್ / ಥರ್ಮಲ್ ಗನ್, ಡಿಜಿಟಲ್ ಮಲ್ಟಿಮೀಟರ್ ಮತ್ತು ರಿಲೇ ಟೆಸ್ಟರ್</li>
@@ -196,7 +323,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">11</span>
     </section>
 <section class="pg rp" data-chap="OJT-1 &amp; UC-1">
-      <div class="rh"><span>10. Use Case-1 (ಭಾಗ 2)</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 10. Use Case-1 (2/2)</span><span>2026-27</span></div>
       <h2>Use Case-1: ಪರೀಕ್ಷಾ ದತ್ತಾಂಶ ಮತ್ತು ತೀರ್ಮಾನ (ಮಾದರಿ)</h2>
       <table><thead><tr><th>ಪರೀಕ್ಷಾ ಅಂಶ</th><th>ನಿಗದಿತ ಮೌಲ್ಯ</th><th>ದುರಸ್ತಿ ಪೂರ್ವ</th><th>ದುರಸ್ತಿ ನಂತರ</th></tr></thead><tbody>
         <tr><td>ರೇಡಿಯೇಟರ್ ಕ್ಯಾಪ್ ಹೋಲ್ಡಿಂಗ್ ಪ್ರೆಶರ್</td><td>1.1 bar (16 psi)</td><td style="color:#b91c1c">0.7 bar (ಸೀಲ್ ಸೋರಿಕೆ)</td><td style="color:#047857;font-weight:700">1.1 bar (ಸ್ಥಿರ)</td></tr><tr><td>ಥರ್ಮೋಸ್ಟಾಟ್ ತೆರೆಯುವ ತಾಪಮಾನ</td><td>82°C (ಸಂಪೂರ್ಣ ತೆರೆತ: 95°C, ≥8 mm)</td><td style="color:#b91c1c">96°C (ಭಾಗಶಃ ತೆರೆತ: 2 mm)</td><td style="color:#047857;font-weight:700">82.5°C (ಸಂಪೂರ್ಣ: 8.5 mm)</td></tr><tr><td>ಕೂಲಿಂಗ್ ಫ್ಯಾನ್ ಆನ್ ತಾಪಮಾನ</td><td>94°C – 98°C</td><td style="color:#b91c1c">104°C (ರಿಲೇ ವಿಳಂಬ)</td><td style="color:#047857;font-weight:700">95°C</td></tr><tr><td>20 ನಿಮಿಷ ಐಡ್ಲಿಂಗ್/ರೋಡ್ ಟೆಸ್ಟ್ ECT</td><td>85°C – 95°C</td><td style="color:#b91c1c">109°C (ಓವರ್‌ಹೀಟ್ ಎಚ್ಚರಿಕೆ)</td><td style="color:#047857;font-weight:700">91°C (ಸ್ಥಿರ)</td></tr><tr><td>ಕೂಲಂಟ್ ಮಿಶ್ರಣ ಸಾಂದ್ರತೆ</td><td>50% ಕೂಲಂಟ್ : 50% ಡಿಸ್ಟಿಲ್ಡ್ ನೀರು</td><td style="color:#b91c1c">ಕಲುಷಿತ ಮತ್ತು ಕಡಿಮೆ ಮಟ್ಟ</td><td style="color:#047857;font-weight:700">50:50 ನಿಖರ ಮಿಶ್ರಣ (-35°C ರಕ್ಷಣೆ)</td></tr>
@@ -209,7 +336,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">12</span>
     </section>
 <section class="pg lp" data-chap="OJT-2 &amp; UC-2">
-      <div class="rh"><span>11. OJT-2 ಮಾರ್ಗಸೂಚಿಗಳು</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 11. OJT-2</span><span>2026-27</span></div>
       <h2>11. OJT-2 ಮಾರ್ಗಸೂಚಿಗಳು (ವಾರ 9–12)</h2>
       <div class="grid3" style="margin-top:0;margin-bottom:10px">
         <div class="card "><h3>ಸುಧಾರಿತ ತಾಂತ್ರಿಕ ಜವಾಬ್ದಾರಿ </h3><p>ಮೊದಲ 8 ವಾರಗಳಲ್ಲಿ ಗಳಿಸಿದ ಮೂಲಭೂತ ಪರಿಚಯದ ಆಧಾರದ ಮೇಲೆ, OJT-2 ನಲ್ಲಿ ಹೆಚ್ಚು ಸಂಕೀರ್ಣವಾದ ಘಟಕಗಳು (ಉದಾ: EC</p></div><div class="card c2"><h3>ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿ ಸ್ವತಂತ್ರ ಕಾರ್ಯನಿರ್ವಹಣೆ </h3><p>ಕೇವಲ ವೀಕ್ಷಕರಾಗಿರದೆ, ಸುರಕ್ಷತಾ ಅನುಮತಿ ಮತ್ತು ಮೇಲ್ವಿಚಾರಕರ ಮಾರ್ಗದರ್ಶನದ ಅಡಿಯಲ್ಲಿ ನಿಯತಕಾಲಿಕ ತಪಾಸಣೆ, ಮಾ</p></div><div class="card c3"><h3>ಕೈಗಾರಿಕಾ ಸಮಸ್ಯೆ ಪರಿಹಾರ </h3><p>ಪುನರಾವರ್ತಿತ ತಾಂತ್ರಿಕ ದೋಷಗಳು, ಗ್ರಾಹಕರ ದೂರುಗಳು ಅಥವಾ ಉತ್ಪಾದನಾ ಅಡೆತಡೆಗಳನ್ನು Root Cause Analysis (RC</p></div>
@@ -218,10 +345,39 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">13</span>
     </section>
 <section class="pg rp" data-chap="OJT-2 &amp; UC-2">
-      <div class="rh"><span>12. Use Case-2 (ಭಾಗ 1)</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 12. Use Case-2 (1/2)</span><span>2026-27</span></div>
       <h2>12. Use Case-2: ವಾಹನ ಬ್ರೇಕ್ ವ್ಯವಸ್ಥೆಯ ತಪಾಸಣೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಮೌಲ್ಯಮಾಪನ</h2>
       <div class="warn">ಗಮನಿಸಿ: ಕೆಳಗಿನ ಅಳತೆಗಳು ಕೇವಲ ಮಾದರಿ ದತ್ತಾಂಶಗಳಾಗಿವೆ; ಅಂತಿಮ ಸಲ್ಲಿಕೆಯಲ್ಲಿ ನೈಜ ಕಂಪನಿ ದಾಖಲೆಗಳನ್ನು ನಮೂದಿಸಿ.</div>
-      <div class="card c2" style="margin-bottom:10px"><h3>ಬ್ರೇಕ್ ತಪಾಸಣಾ ಕ್ರಮ (Brake Inspection Flow)</h3><ul><li>ಮಾಸ್ಟರ್ ಸಿಲಿಂಡರ್ &amp; DOT-4 ದ್ರವ ತೇವಾಂಶ → ಮುಂಭಾಗದ ಡಿಸ್ಕ್ ಪ್ಯಾಡ್ &amp; ರೋಟರ್ Runout → ಹಿಂಭಾಗದ ಡ್ರಮ್ ಲೈನರ್ → ABS ವ್ಹೀಲ್ ಸ್ಪೀಡ್ ಸೆನ್ಸರ್ &amp; ರೋಡ್ ಟೆಸ್ಟ್.</li></ul></div>
+      <div class="svg-box">
+  <svg viewBox="0 0 720 212" fill="none">
+    <rect x="10" y="10" width="700" height="192" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="36" y="60" width="110" height="84" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="91" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#0F294A">Master Cylinder</text>
+    <text x="91" y="104" text-anchor="middle" font-size="10" fill="#1E3A8A">DOT-4 Reservoir</text>
+    <text x="91" y="122" text-anchor="middle" font-size="10" fill="#B45309">Moisture &lt; 1.5%</text>
+    <path d="M146 102 H218" stroke="#0F294A" stroke-width="3.5"/>
+    <rect x="218" y="64" width="124" height="76" rx="6" fill="#FFFFFF" stroke="#0F294A" stroke-width="2"/>
+    <text x="280" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F294A">ABS / Hydraulic</text>
+    <text x="280" y="110" text-anchor="middle" font-size="10" fill="#475569">Split Circuit Valve</text>
+    <text x="280" y="126" text-anchor="middle" font-size="9.5" fill="#1D4ED8">Bleed: RR→RL→FR→FL</text>
+    <path d="M342 82 H430" stroke="#DC2626" stroke-width="3"/>
+    <rect x="430" y="30" width="246" height="74" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+    <circle cx="472" cy="67" r="24" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="472" cy="67" r="8" fill="#CBD5E1" stroke="#334155"/>
+    <rect x="486" y="50" width="16" height="34" rx="2" fill="#B45309"/>
+    <text x="588" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">Front Disc &amp; Caliper</text>
+    <text x="588" y="70" text-anchor="middle" font-size="10" fill="#334155">Disc Run-out ≤ 0.05 mm</text>
+    <text x="588" y="86" text-anchor="middle" font-size="10" fill="#334155">Guide Pin Silicone Grease</text>
+    <path d="M342 122 H430" stroke="#0284C7" stroke-width="3"/>
+    <rect x="430" y="114" width="246" height="74" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+    <circle cx="472" cy="151" r="24" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+    <path d="M458 136 A18 18 0 0 0 458 166 M486 136 A18 18 0 0 1 486 166" stroke="#0284C7" stroke-width="4"/>
+    <text x="588" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Rear Drum Brake</text>
+    <text x="588" y="156" text-anchor="middle" font-size="10" fill="#334155">Shoe Lining &amp; Wheel Cyl.</text>
+    <text x="588" y="172" text-anchor="middle" font-size="10" fill="#334155">Parking Brake: 5 Clicks</text>
+  </svg>
+  <p class="svg-cap">Figure 4.2 (ಮಾದರಿ): ಹೈಡ್ರಾಲಿಕ್ ಡಿಸ್ಕ್-ಡ್ರಮ್ ಬ್ರೇಕ್ ವ್ಯವಸ್ಥೆಯ ತಪಾಸಣೆ, ರನ್-ಔಟ್ ಮತ್ತು ಬ್ಲೀಡಿಂಗ್ ಕ್ರಮ</p>
+</div>
       <ol class="steps">
         <li><strong>ಸಮಸ್ಯೆ:</strong> ಮುಂಭಾಗದ ಡಿಸ್ಕ್ ಮತ್ತು ಹಿಂಭಾಗದ ಡ್ರಮ್ ಹೈಡ್ರಾಲಿಕ್ ಬ್ರೇಕ್ (ABS ಸಹಿತ) ಹೊಂದಿರುವ ಹ್ಯಾಚ್‌ಬ್ಯಾಕ್ ವಾಹನದಲ್ಲಿ (ಮಾದರಿ ಉದಾಹರಣೆ: 52,000 ಕಿ.ಮೀ. ಚಲನೆ) ಬ್ರೇಕ್ ಹಾಕುವಾಗ ಬ್ರೇಕ್ ಪೆಡಲ್ ಸ್ಪಂಜಿನಂತೆ (Sp...</li>
         <li><strong>ಉಪಕರಣಗಳು:</strong> ಟೂ-ಪೋಸ್ಟ್ ಹೈಡ್ರಾಲಿಕ್ ವಾಹನ ಲಿಫ್ಟ್ ಮತ್ತು ವೀಲ್ ಚಾಕ್ಸ್, ಮೈಕ್ರೋಮೀಟರ್ (ಬ್ರೇಕ್ ಡಿಸ್ಕ್ ದಪ್ಪ ಅಳೆಯಲು) ಮತ್ತು ವರ್ನಿಯರ್ ಕ್ಯಾಲಿಪರ್ (ಪ್ಯಾಡ್ ಮತ್ತು ಲೈನಿಂಗ್ ದಪ್ಪ), ಡಯಲ್ ಗೇಜ್ ಮತ್ತು ಮ್ಯಾಗ್ನೆಟಿಕ್ ಬೇಸ್ (ಡಿಸ್ಕ್ ರನ್-ಔಟ್ ಅಳೆಯಲು), ಡಿಜಿಟಲ್ ಬ್ರೇಕ್ ಫ್ಲೂಯಿಡ್ ಮಾಯಿಶ್ಚರ್ ಟೆಸ್ಟರ್ (DOT-4)</li>
@@ -229,7 +385,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">14</span>
     </section>
 <section class="pg lp" data-chap="OJT-2 &amp; UC-2">
-      <div class="rh"><span>12. Use Case-2 (ಭಾಗ 2)</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 12. Use Case-2 (2/2)</span><span>2026-27</span></div>
       <h2>Use Case-2: ದತ್ತಾಂಶ ಕೋಷ್ಟಕ ಮತ್ತು ತೀರ್ಮಾನ (ಮಾದರಿ)</h2>
       <table><thead><tr><th>ಪರೀಕ್ಷಾ ಅಂಶ</th><th>ನಿಗದಿತ ಮೌಲ್ಯ</th><th>ದುರಸ್ತಿ ಪೂರ್ವ</th><th>ದುರಸ್ತಿ ನಂತರ</th></tr></thead><tbody>
         <tr><td>ಬ್ರೇಕ್ ಫ್ಲೂಯಿಡ್ ತೇವಾಂಶ (DOT-4)</td><td>&lt; 1.5% (ಸುರಕ್ಷಿತ ಮಿತಿ &lt; 2%)</td><td style="color:#b91c1c">3.6% (ಬದಲಾವಣೆ ಅಗತ್ಯ)</td><td style="color:#047857;font-weight:700">0.2% (ಹೊಸ DOT-4 ಫ್ಲೂಯಿಡ್)</td></tr><tr><td>ಮುಂಭಾಗದ ಬ್ರೇಕ್ ಪ್ಯಾಡ್ ದಪ್ಪ</td><td>ಹೊಸದು: 10.0 mm (ಕನಿಷ್ಠ: 2.0 mm)</td><td style="color:#b91c1c">ಬಲ: 3.1 mm (ಅಸಮಾನ), ಎಡ: 5.4 mm</td><td style="color:#047857;font-weight:700">ಎರಡೂ ಬದಿ: 10.0 mm (ಹೊಸ ಸೆಟ್)</td></tr><tr><td>ಡಿಸ್ಕ್ ರೋಟರ್ ದಪ್ಪ (FL / FR)</td><td>ನಾಮಿನಲ್: 22.0 mm (ಕನಿಷ್ಠ ಮಿತಿ: 20.0 mm)</td><td style="color:#b91c1c">FL: 21.1 mm, FR: 21.2 mm</td><td style="color:#047857;font-weight:700">21.1 mm / 21.2 mm (ಮಿತಿಯಲ್ಲಿದೆ)</td></tr><tr><td>ಡಿಸ್ಕ್ ರನ್-ಔಟ್ (Lateral Run-out)</td><td>≤ 0.05 mm</td><td style="color:#b91c1c">0.08 mm (ಹಬ್ ತುಕ್ಕು ಕಾರಣ)</td><td style="color:#047857;font-weight:700">0.03 mm (ಹಬ್ ಫೇಸ್ ಸ್ವಚ್ಛಗೊಳಿಸಿದ ನಂತರ)</td></tr><tr><td>ಮುಂಭಾಗದ ಎಡ-ಬಲ ಬ್ರೇಕ್ ಬಲ ವ್ಯತ್ಯಾಸ</td><td>≤ 15% (ಸಮತೋಲಿತ ಬ್ರೇಕಿಂಗ್)</td><td style="color:#b91c1c">28% ವ್ಯತ್ಯಾಸ (ಎಡಕ್ಕೆ ಎಳೆಯುವಿಕೆ)</td><td style="color:#047857;font-weight:700">4% ವ್ಯತ್ಯಾಸ (ನೇರ ನಿಲುಗಡೆ)</td></tr>
@@ -242,14 +398,56 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">15</span>
     </section>
 <section class="pg rp" data-chap="CIE &amp; SEE">
-      <div class="rh"><span>13–15. CIE ಮೌಲ್ಯಮಾಪನ (240 ಅಂಕ)</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 13–15. CIE (240 ಅಂಕ)</span><span>2026-27</span></div>
       <h2>CIE-I, CIE-II &amp; CIE-III (240 ಅಂಕಗಳು)</h2>
       <div class="warn">ಕಡ್ಡಾಯ ಅರ್ಹತೆ: CIE-I → CIE-II → CIE-III ಕ್ರಮದಲ್ಲಿ ಪೂರ್ಣಗೊಳಿಸಿದ ವಿದ್ಯಾರ್ಥಿಗಳು ಮಾತ್ರ SEE ಪರೀಕ್ಷೆಗೆ ಅರ್ಹರು.</div>
+      <div class="svg-box">
+  <svg viewBox="0 0 860 205" fill="none">
+    <rect x="12" y="24" width="175" height="118" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="100" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#0F294A">CIE-I (ವಾರ 4)</text>
+    <text x="100" y="70" text-anchor="middle" font-size="11" fill="#334155">Org. Profile Report: 50</text>
+    <text x="100" y="88" text-anchor="middle" font-size="11" fill="#334155">Presentation: 30</text>
+    <line x1="28" y1="100" x2="172" y2="100" stroke="#BFDBFE"/>
+    <text x="100" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">ಒಟ್ಟು: 80 ಅಂಕಗಳು</text>
+    <text x="100" y="134" text-anchor="middle" font-size="9.5" fill="#475569">ಮೌಲ್ಯಮಾಪಕ: Cohort Owner</text>
+    <path d="M187 82 H222" stroke="#0F294A" stroke-width="2"/>
+    <polygon points="222,77 232,82 222,87" fill="#0F294A"/>
+    <rect x="232" y="24" width="175" height="118" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="320" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#0F294A">CIE-II (ವಾರ 8)</text>
+    <text x="320" y="70" text-anchor="middle" font-size="11" fill="#334155">OJT-1 Assessment: 50</text>
+    <text x="320" y="88" text-anchor="middle" font-size="11" fill="#334155">Use Case-1 Doc: 30</text>
+    <line x1="248" y1="100" x2="392" y2="100" stroke="#BFDBFE"/>
+    <text x="320" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">ಒಟ್ಟು: 80 ಅಂಕಗಳು</text>
+    <text x="320" y="134" text-anchor="middle" font-size="9.5" fill="#475569">Industry Supervisor + CO</text>
+    <path d="M407 82 H442" stroke="#0F294A" stroke-width="2"/>
+    <polygon points="442,77 452,82 442,87" fill="#0F294A"/>
+    <rect x="452" y="24" width="175" height="118" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="540" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#0F294A">CIE-III (ವಾರ 12)</text>
+    <text x="540" y="70" text-anchor="middle" font-size="11" fill="#334155">OJT-2 Assessment: 50</text>
+    <text x="540" y="88" text-anchor="middle" font-size="11" fill="#334155">Use Case-2 Doc: 30</text>
+    <line x1="468" y1="100" x2="612" y2="100" stroke="#BFDBFE"/>
+    <text x="540" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">ಒಟ್ಟು: 80 ಅಂಕಗಳು</text>
+    <text x="540" y="134" text-anchor="middle" font-size="9.5" fill="#475569">Industry Supervisor + CO</text>
+    <path d="M627 82 H662" stroke="#0F294A" stroke-width="2"/>
+    <polygon points="662,77 672,82 662,87" fill="#0F294A"/>
+    <rect x="672" y="24" width="176" height="118" rx="6" fill="#0F294A" stroke="#0F294A" stroke-width="2"/>
+    <text x="760" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">SEE (ಅಂತಿಮ ಪರೀಕ್ಷೆ)</text>
+    <text x="760" y="70" text-anchor="middle" font-size="11" fill="#E2E8F0">Presentation (20×5): 100</text>
+    <text x="760" y="88" text-anchor="middle" font-size="11" fill="#E2E8F0">Internship Report: 60</text>
+    <line x1="688" y1="100" x2="832" y2="100" stroke="#334155"/>
+    <text x="760" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#FDE68A">ಒಟ್ಟು: 160 ಅಂಕಗಳು</text>
+    <text x="760" y="134" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Cohort Owner + External</text>
+    <rect x="12" y="160" width="615" height="32" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="320" y="180" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">ರಚನಾತ್ಮಕ ಮೌಲ್ಯಮಾಪನ (CIE ಒಟ್ಟು) = 240 ಅಂಕಗಳು (CIE-I → CIE-II → CIE-III ಕಡ್ಡಾಯ ಕ್ರಮ)</text>
+    <rect x="640" y="160" width="208" height="32" rx="4" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="744" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">ಒಟ್ಟು ಅಂಕಗಳು = 400 (CIE + SEE)</text>
+  </svg>
+</div>
       <ol class="steps"><li><strong>CIE-I ಮೌಲ್ಯಮಾಪನ (4ನೇ ವಾರದ ಅಂತ್ಯದಲ್ಲಿ (End of 4th Week)) — 80 ಅಂಕಗಳು:</strong> ತರಬೇತಿ ಮೇಲ್ವಿಚಾರಕರಿಗೆ ವರದಿ ಸಲ್ಲಿಸುವುದು ಮತ್ತು ಅದರ ಪ್ರತಿಯನ್ನು Co (50 ಅಂಕ) | ಸಂಸ್ಥೆಯ ಪ್ರೊಫೈಲ್ ಕುರಿತು ಪ್ರದರ್ಶನ ನೀಡುವುದು (Presentation on Org (30 ಅಂಕ)</li><li><strong>CIE-II ಮೌಲ್ಯಮಾಪನ (8ನೇ ವಾರದ ಅಂತ್ಯದಲ್ಲಿ (End of 8th Week)) — 80 ಅಂಕಗಳು:</strong> ಮುಂದಿನ ನಾಲ್ಕು ವಾರಗಳ ಅವಧಿಗೆ ಆಸಕ್ತಿಯ ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರು ವಹಿಸಿದ ಒಂ (50 ಅಂಕ) | ವಿದ್ಯಾರ್ಥಿಯು ಕೆಲಸ ಮಾಡುತ್ತಿರುವ ಒಂದು ಕಾರ್ಯದ ಕುರಿತು Use Case-1 ದಾ (30 ಅಂಕ)</li><li><strong>CIE-III ಮೌಲ್ಯಮಾಪನ (12ನೇ ವಾರದ ಅಂತ್ಯದಲ್ಲಿ (End of 12th Week)) — 80 ಅಂಕಗಳು:</strong> ಮುಂದಿನ ನಾಲ್ಕು ವಾರಗಳ ಅವಧಿಗೆ ಮತ್ತೊಂದು ಆಸಕ್ತಿಯ ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರು  (50 ಅಂಕ) | ವಿದ್ಯಾರ್ಥಿಯು ಕೆಲಸ ಮಾಡುತ್ತಿರುವ ಮತ್ತೊಂದು ಕಾರ್ಯದ ಕುರಿತು Use Case- (30 ಅಂಕ)</li></ol>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">16</span>
     </section>
 <section class="pg lp" data-chap="CIE &amp; SEE">
-      <div class="rh"><span>16. SEE ಪರೀಕ್ಷೆ (160 ಅಂಕ)</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 16. SEE (160 ಅಂಕ)</span><span>2026-27</span></div>
       <h2>16. SEE — ಸೆಮಿಸ್ಟರ್ ಅಂತ್ಯ ಪರೀಕ್ಷೆ (Semester End Examination) — 160 ಅಂಕಗಳು</h2>
       <div class="card" style="margin-bottom:10px">ಪರೀಕ್ಷಾ ಮಂಡಳಿ (Panel of Examiners): Cohort Owner ಮತ್ತು External Subject Expert (ಬಾಹ್ಯ ವಿಷಯ ತಜ್ಞರು) ಅವರನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಇಬ್ಬರೂ ಪ್ರತ್ಯೇಕವಾಗಿ ಸೂಕ್ತ ರೂಬ್ರಿಕ್ಸ್ ಬಳಸಿ ಮೌಲ್ಯಮಾಪನ ಮಾಡುತ್ತಾರೆ ಮತ್ತು ಸರಾಸರಿ ಅಂಕಗಳನ್ನು (Average Marks) ಅಂತಿಮ ಪಟ್ಟಿಯಲ್ಲಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ.</div>
       <table><thead><tr><th>SEE ಮೌಲ್ಯಮಾಪನ ಘಟಕಗಳು</th><th style="width:90px;text-align:right">ಅಂಕಗಳು</th></tr></thead><tbody>
@@ -260,8 +458,8 @@
       </tbody></table>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">17</span>
     </section>
-<section class="pg rp" data-chap="ಸುರಕ್ಷತೆ &amp; ದಾಖಲೆ">
-      <div class="rh"><span>21. ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು</span><span>2026-27</span></div>
+<section class="pg rp" data-chap="ಸುರಕ್ಷತೆ &amp; Log Book">
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 21. ಸುರಕ್ಷತೆ</span><span>2026-27</span></div>
       <h2>21. ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು</h2>
       <div class="warn">ಕಡ್ಡಾಯ ಸುರಕ್ಷತಾ ಎಚ್ಚರಿಕೆ: ವಿದ್ಯಾರ್ಥಿಗಳು ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಅಧಿಕೃತ ಅನುಮತಿ (Authorization) ಮತ್ತು ನೇರ ಮೇಲ್ವಿಚಾರಣೆ (Supervision) ಇಲ್ಲದೆ ಯಾವುದೇ ಯಂತ್ರೋಪಕರಣ, ಹೈಡ್ರಾಲಿಕ್ ಲಿಫ್ಟ್, ಪರೀಕ್ಷಾ ಸಾಧನ ಅಥವಾ EV ಹೈ-ವೋಲ್ಟೇಜ್ ವ್ಯವಸ್ಥೆಯನ್ನು ಸ್ವಯಂಪ್ರೇರಿತವಾಗಿ ಚಾಲನೆ ಮಾಡಬಾರದು.</div>
       <div class="grid2">
@@ -269,8 +467,8 @@
       </div>
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">18</span>
     </section>
-<section class="pg lp" data-chap="ಸುರಕ್ಷತೆ &amp; ದಾಖಲೆ">
-      <div class="rh"><span>18. Daily Log Book (Format-4)</span><span>2026-27</span></div>
+<section class="pg lp" data-chap="ಸುರಕ್ಷತೆ &amp; Log Book">
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 18. Daily Log Book</span><span>2026-27</span></div>
       <h2>18. Daily Log Book ಬರೆಯುವ ವಿಧಾನ (A4 Hardbound)</h2>
       <ol class="steps"><li>ಲಾಗ್ ಪುಸ್ತಕದಲ್ಲಿ ಕೇವಲ &quot;ಸರ್ವಿಸಿಂಗ್ ಮಾಡಲಾಯಿತು&quot; ಎಂದು ಒಂದು ಸಾಲಿನಲ್ಲಿ ಬರೆಯಬೇಡಿ; ಯಾವ ವಾಹನ/ಘಟಕ, ಯಾವ ಉಪಕರಣ ಬಳಸಲಾಯಿತು ಮತ್ತು ಯಾವ ಅಳತೆ ಕಂಡುಬಂತು ಎಂಬುದನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯಿರಿ.</li><li>ಸಾದ್ಯವಾದಷ್ಟು ಅಗತ್ಯ ಸ್ಥಳಗಳಲ್ಲಿ ಬಿಡಿಭಾಗಗಳ ಚಿಕ್ಕ ಕೈ-ರೇಖಾಚಿತ್ರಗಳು (Hand-drawn Sketches), ಸರ್ಕ್ಯೂಟ್ ಬ್ಲಾಕ್‌ಗಳು ಅಥವಾ ಟಾರ್ಕ್ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ.</li><li>ಪ್ರತಿದಿನ ಅಥವಾ ಕನಿಷ್ಠ ವಾರಾಂತ್ಯದಲ್ಲಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರಿಂದ Remarks ಮತ್ತು Signature ಪಡೆಯುವುದು ಕಡ್ಡಾಯ.</li><li>ರಜೆ ಪಡೆದ ದಿನದಂದು ಲಾಗ್ ಪುಸ್ತಕದಲ್ಲಿ &quot;Sanctioned Leave (Prior permission obtained &amp; informed to Cohort Owner)&quot; ಎಂದು ನಮೂದಿಸಿ.</li></ol>
       <div class="card c2" style="margin-top:10px">
@@ -281,7 +479,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">19</span>
     </section>
 <section class="pg rp" data-chap="ನಮೂನೆಗಳು">
-      <div class="rh"><span>22–23. ಅಗತ್ಯ ದಾಖಲೆಗಳು &amp; ನಮೂನೆಗಳು</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 22–23. ನಮೂನೆಗಳು</span><span>2026-27</span></div>
       <h2>22–23. ವಿದ್ಯಾರ್ಥಿ ದಾಖಲೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ನಮೂನೆಗಳು (1–4)</h2>
       <ol class="steps">
         <li><strong>FORMAT-1 (Student Internship Application):</strong> ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು, ಇಮೇಲ್, ಮೊಬೈಲ್, ಕಾಲೇಜು, ವಿಭಾಗ, ವಿಶೇಷತಾ ಪಥ, CGPA, 3 ಆದ್ಯತಾ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಸಹಿ (TPO ಗೆ ಸಲ್ಲಿಸತಕ್ಕದ್ದು).</li>
@@ -292,7 +490,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">20</span>
     </section>
 <section class="pg lp" data-chap="ಪಟ್ಟಿ &amp; FAQ">
-      <div class="rh"><span>24. ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 24. ಪರಿಶೀಲನಾ ಪಟ್ಟಿ</span><span>2026-27</span></div>
       <h2>24. ವಿದ್ಯಾರ್ಥಿಗಳ ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ</h2>
       <div class="grid2">
         <label class="chk-item"><input type="checkbox" /> <span>1. ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಅರ್ಜಿ (Format-1) ಸಲ್ಲಿಸಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>2. ಕೈಗಾರಿಕಾ ಸಂಸ್ಥೆಯ ಅನುಮತಿ / ದೃಢೀಕರಣ ಪಡೆಯಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>3. ತ್ರಿಪಕ್ಷೀಯ ಒಪ್ಪಂದಕ್ಕೆ (Format-3) ಸಹಿ ಮಾಡಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>4. 16 ವಾರಗಳ (640 ಗಂಟೆಗಳ) ತರಬೇತಿ ಪೂರ್ಣಗೊಂಡಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>5. ದೈನಂದಿನ ಲಾಗ್ ಪುಸ್ತಕಕ್ಕೆ (Daily Log Book) ಸಹಿ ಪಡೆಯಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>6. CIE-I ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣಗೊಂಡಿದೆ (4ನೇ ವಾರ)</span></label><label class="chk-item"><input type="checkbox" /> <span>7. CIE-II ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣಗೊಂಡಿದೆ (8ನೇ ವಾರ)</span></label><label class="chk-item"><input type="checkbox" /> <span>8. CIE-III ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣಗೊಂಡಿದೆ (12ನೇ ವಾರ)</span></label><label class="chk-item"><input type="checkbox" /> <span>9. OJT-1 ವರದಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>10. OJT-2 ವರದಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>11. Use Case-1 ಪೂರ್ಣಗೊಂಡಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>12. Use Case-2 ಪೂರ್ಣಗೊಂಡಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>13. ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಪ್ರಮಾಣಪತ್ರ (Internship Certificate) ಪಡೆಯಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>14. ಸಮಗ್ರ ತರಬೇತಿ ವರದಿ (Comprehensive Report) ಪೂರ್ಣಗೊಂಡಿದೆ</span></label>
@@ -300,7 +498,7 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">21</span>
     </section>
 <section class="pg rp" data-chap="ಪಟ್ಟಿ &amp; FAQ">
-      <div class="rh"><span>25. FAQ &amp; ಸಮಾರೋಪ</span><span>2026-27</span></div>
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ · 25. FAQ &amp; ಸಮಾರೋಪ</span><span>2026-27</span></div>
       <h2>25. ವಿದ್ಯಾರ್ಥಿಗಳ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೋತ್ತರಗಳು</h2>
       <ol class="steps">
         <li><strong>1. 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ಆಟೋಮೊಬೈಲ್ ಎಂಜಿನಿಯರಿಂಗ್ ಇಂಟರ್ನ್‌ಶಿಪ್ ಎಷ್ಟು ವಾರಗಳು ಮತ್ತು ಎಷ್ಟು ಗಂಟೆಗಳ ಕಾಲ ಇರುತ್ತದೆ?</strong> ಅಧಿಕೃತ DTE ನಿಯಮದಂತೆ ಕೈಗಾರಿಕಾ ತರಬೇತಿಯು ಒಟ್ಟು 16 ವಾರಗಳ (ವಾರಕ್ಕೆ 40 ಗಂಟೆಗಳಂತೆ ಒಟ್ಟು 640 ಗಂಟೆಗಳು) ಅವಧಿಯದ್ದಾಗಿದೆ. ಇದು 16 ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಹೊಂದಿರುತ್ತದೆ.</li><li><strong>2. 5ನೇ ಸೆಮಿಸ್ಟರ್ ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಮತ್ತು 6ನೇ ಸೆಮಿಸ್ಟರ್ ಇಂಟರ್ನ್‌ಶಿಪ್ ನಡುವಿನ ಸಂಬಂಧವೇನು?</strong> 5ನೇ ಸೆಮಿಸ್ಟರ್‌ನಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಗಳು ತಮ್ಮ ಆಸಕ್ತಿಯ ವಿಶೇಷತಾ ಪಥದಲ್ಲಿ (Specialization Pathway) ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಮಾದರಿಯಲ್ಲಿ ತರಬೇತಿ ಪಡೆಯುತ್ತಾರೆ. ಅದೇ ತಾಂತ್ರಿಕ ಹಿನ್ನೆಲೆಯೊಂದಿಗೆ 6ನೇ ಸೆಮಿಸ್ಟರ್‌ನಲ್ಲಿ 16 ವಾರಗಳ ಕೈಗಾರಿಕಾ ತರಬೇತಿ (ಅಥವಾ ಪ್ರಾಜೆಕ್ಟ್ ವರ್ಕ್) ಕೈಗೊಳ್ಳುತ್ತಾರೆ.</li><li><strong>3. ಇಂಟರ್ನ್‌ಶಿಪ್‌ನಲ್ಲಿ 100% ಹಾಜರಾತಿ ಕಡ್ಡಾಯವೇ? ಅನಾರೋಗ್ಯ ಅಥವಾ ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ರಜೆ ಪಡೆಯಬಹುದೇ?</strong> ಹೌದು, 100% ಹಾಜರಾತಿ ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತದೆ. ಅನಿವಾರ್ಯ ಸಂದರ್ಭಗಳಲ್ಲಿ ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಮೇಲ್ವಿಚಾರಕರಿಂದ (Training Supervisor) ಮುಂಚಿತವಾಗಿ ಅನುಮತಿ ಪಡೆದು ಕಂಪನಿಯ ರಜೆ ನಿಯಮಗಳ ಮಿತಿಯೊಳಗೆ ರಜೆ ಪಡೆಯಬಹುದು. ಮಂಜೂರಾದ ರಜೆಯ ವಿವರವನ್ನು ತಪ್ಪದೇ ಕಾಲೇಜಿನ Cohort Owner ಅವರಿಗೆ ವರದಿ ಮಾಡಬೇಕು.</li><li><strong>4. ನಾನು CIE-I ಅಥವಾ CIE-II ಹಾಜರಾಗದಿದ್ದರೆ ನೇರವಾಗಿ SEE ಪರೀಕ್ಷೆ ಬರೆಯಬಹುದೇ?</strong> ಇಲ್ಲ. DTE ನಿಯಮದಂತೆ CIE-II ಗೆ ಮುನ್ನ CIE-I ಮತ್ತು CIE-III ಗೆ ಮುನ್ನ CIE-II ಪೂರ್ಣಗೊಳಿಸುವುದು ಕಡ್ಡಾಯ. ಪೂರ್ವಭಾವಿ CIE ಹಂತಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸದ ವಿದ್ಯಾರ್ಥಿಗಳು SEE ಪರೀಕ್ಷೆಗೆ ಅರ್ಹರಾಗಿರುವುದಿಲ್ಲ.</li>
@@ -315,26 +513,38 @@
       <span class="prep">Prepared by Ashok M.G.</span><span class="pno">22</span>
     </section></div></div>
 <nav class="nav">
-  <button type="button" onclick="step(-1)">◀ ಹಿಂದೆ</button>
-  <span id="lbl">0 / 22</span>
-  <button type="button" onclick="step(1)">ಮುಂದೆ ▶</button>
+  <button type="button" class="nav-step" onclick="step(-1)">◀ ಹಿಂದೆ</button>
+  <div class="nav-chaps"><button type="button" class="chap-btn" data-jump="0" onclick="go(0)">ಮುಖಪುಟ</button><button type="button" class="chap-btn" data-jump="1" onclick="go(1)">ವಿಷಯ ಸೂಚಿ</button><button type="button" class="chap-btn" data-jump="3" onclick="go(3)">ಪರಿಚಯ</button><button type="button" class="chap-btn" data-jump="5" onclick="go(5)">16 ವಾರಗಳು</button><button type="button" class="chap-btn" data-jump="7" onclick="go(7)">ವಿದ್ಯಾರ್ಥಿ ನಿಯಮ</button><button type="button" class="chap-btn" data-jump="9" onclick="go(9)">ಕ್ಷೇತ್ರಗಳು (A–G)</button><button type="button" class="chap-btn" data-jump="10" onclick="go(10)">OJT-1 &amp; UC-1</button><button type="button" class="chap-btn" data-jump="13" onclick="go(13)">OJT-2 &amp; UC-2</button><button type="button" class="chap-btn" data-jump="16" onclick="go(16)">CIE &amp; SEE</button><button type="button" class="chap-btn" data-jump="18" onclick="go(18)">ಸುರಕ್ಷತೆ &amp; Log Book</button><button type="button" class="chap-btn" data-jump="20" onclick="go(20)">ನಮೂನೆಗಳು</button><button type="button" class="chap-btn" data-jump="21" onclick="go(21)">ಪಟ್ಟಿ &amp; FAQ</button></div>
+  <span id="lbl" style="color:#f6deaa;font-weight:700;white-space:nowrap;padding:0 4px">0 / 22</span>
+  <div class="prog"><i id="pbar"></i></div>
+  <button type="button" class="nav-step" onclick="step(1)">ಮುಂದೆ ▶</button>
 </nav>
 <script>
 const pgs=[...document.querySelectorAll('.pg')],N=pgs.length;
+const chBtns=[...document.querySelectorAll('.chap-btn')];
 let cur=Math.max(0,Math.min(N-1,parseInt((location.hash||'').slice(1))||0));
 function fit(){
   const b=document.getElementById('book');
   if(innerWidth<900){b.style.transform='none';return;}
-  const aw=innerWidth-60,ah=innerHeight-76,sw=cur===0?760:1520,sc=Math.min(aw/sw,ah/920);
+  const aw=innerWidth-136,ah=innerHeight-108,sw=cur===0?760:1520,sc=Math.min(aw/sw,ah/920);
   b.classList.toggle('open',cur>0);
   b.style.transform='scale('+sc+')';
 }
 function render(){
   const mob=innerWidth<900;
   pgs.forEach(p=>p.classList.remove('active'));
+  let hi=cur;
   if(mob||cur===0){pgs[cur].classList.add('active');}
-  else{const l=cur%2===1?cur:cur-1;pgs[l].classList.add('active');if(pgs[l+1])pgs[l+1].classList.add('active');}
-  document.getElementById('lbl').textContent=cur+' / '+(N-1);
+  else{const l=cur%2===1?cur:cur-1;pgs[l].classList.add('active');if(pgs[l+1]){pgs[l+1].classList.add('active');hi=l+1;}}
+  document.getElementById('lbl').textContent=cur===0?'ಮುಖಪುಟ (0/'+(N-1)+')':(mob?cur+'/'+(N-1):(pgs[cur%2===1?cur:cur-1]?(cur%2===1?cur:cur-1)+(hi>cur?'-'+hi:'')+' / '+(N-1):cur));
+  document.getElementById('pbar').style.width=(cur===0?0:Math.round((hi/(N-1))*100))+'%';
+  document.getElementById('arrPrev').disabled=cur<=0;
+  document.getElementById('arrNext').disabled=hi>=N-1;
+  const activeChap=pgs[cur]?.dataset.chap||'';
+  chBtns.forEach(btn=>{
+    const jp=parseInt(btn.dataset.jump,10);
+    btn.classList.toggle('on',(jp===0&&cur===0)||(jp>0&&pgs[jp]?.dataset.chap===activeChap));
+  });
   history.replaceState(null,'','#'+cur);
   fit();
 }
@@ -345,7 +555,7 @@ function step(d){
   else if(cur<=2&&d<0){go(0);}
   else{const l=cur%2===1?cur:cur-1;go(l+d*2);}
 }
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')step(1);if(e.key==='ArrowLeft')step(-1);});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')step(1);if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);});
 addEventListener('resize',render);render();
 </script>
 </body>
