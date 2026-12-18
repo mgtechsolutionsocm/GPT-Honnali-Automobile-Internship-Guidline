@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಮಾರ್ಗಸೂಚಿ (2026-27) — GPT ಹೊನ್ನಾಳಿ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Noto Sans Kannada',sans-serif;background:radial-gradient(ellipse at center,#263147 0%,#0b1220 80%);color:#1d2433;height:100vh;overflow:hidden;font-size:16px}
+  .stage{position:fixed;inset:12px 0 56px 0;display:flex;align-items:center;justify-content:center}
+  .book{position:relative;width:760px;height:920px;transform-origin:center center;display:flex;transition:transform .45s ease}
+  .book.open{width:1520px}
+  .pg{width:760px;height:100%;background:#fbf7ee;border:2px solid #c9a24a;border-radius:8px;padding:26px 34px 44px;position:relative;overflow:hidden;display:none;flex-direction:column;word-break:break-word;overflow-wrap:anywhere}
+  .pg.active{display:flex}
+  .pg.cover{background:radial-gradient(ellipse at 40% 30%,#1b3f73 0%,#0f294a 55%,#091830 100%);color:#fff;text-align:center;justify-content:space-between;padding:36px}
+  .cov-in{display:flex;flex-direction:column;justify-content:space-between;height:100%;border:3px double #d8b45c;border-radius:8px;padding:26px}
+  .gov{color:#f6deaa;font-weight:700;font-size:19px;margin:0}
+  .inst{color:#dbeafe;font-weight:700;font-size:17px;margin:6px 0 0}
+  .dept{color:#ffe7b0;font-size:17px;margin:4px 0 0}
+  .pg.cover h1{font-family:'Merriweather','Noto Sans Kannada',serif;font-size:42px;color:#f3d58c;margin:0;line-height:1.25}
+  .sub{font-size:18px;color:#ffe7b0;margin:12px 0}
+  .rule{width:130px;height:3px;background:#c9a24a;margin:12px auto}
+  .cov-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cov-tags span{background:rgba(255,255,255,.12);border:1px solid #c9a24a;padding:7px 15px;border-radius:999px;font-size:15px}
+  .cov-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;text-align:left;gap:12px}
+  .cov-foot small{display:block;color:#dbeafe;font-size:13px}
+  .cov-foot strong{color:#f3d58c;font-size:18px}
+  .cov-yr{background:#c9a24a;color:#091830;font-weight:800;padding:8px 14px;border-radius:6px;font-size:15px}
+  .cov-open{background:#f3d58c;color:#091830;border:0;font-weight:800;padding:9px 16px;border-radius:6px;font-size:15px;cursor:pointer;font-family:inherit}
+  .rh{display:flex;justify-content:space-between;font-size:14px;color:#7a5a17;border-bottom:1px solid #e4dccb;padding-bottom:5px;margin-bottom:10px}
+  h2{font-size:22px;color:#0f294a;margin:0 0 12px;border-bottom:2px solid #e4dccb;padding-bottom:6px;line-height:1.3}
+  h3{font-size:16px;color:#0f294a;margin:0 0 5px}
+  .toc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .toc button{width:100%;display:flex;align-items:baseline;gap:8px;background:transparent;border:0;padding:6px 8px;cursor:pointer;text-align:left;font-family:inherit;font-size:17px;border-radius:6px}
+  .toc button:hover{background:rgba(15,41,74,.06)}
+  .tn{font-weight:700;color:#0f294a;min-width:28px}.tt{font-weight:600;color:#0f294a}.td{flex:1;border-bottom:1.5px dotted #c9a24a}.tp{color:#7a5a17;font-weight:700;font-size:15px}
+  .quote{margin-top:auto;background:#fff;border:1px solid #e4dccb;padding:12px;border-radius:8px;text-align:center;font-style:italic;color:#0f294a;font-size:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+  .card{background:#fff;border:1px solid #e4dccb;border-top:3.5px solid #0f294a;border-radius:8px;padding:11px 14px;font-size:15px;line-height:1.45}
+  .card.c2{border-top-color:#1e3a8a}.card.c3{border-top-color:#b45309}
+  .card ul{margin:0;padding-left:18px}.card li{margin:3px 0}.card p{margin:4px 0 0}
+  .flow,.steps{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:7px}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .steps li,.flow li{background:#fff;border:1px solid #e4dccb;border-left:3.5px solid #0f294a;border-radius:7px;padding:8px 12px 8px 44px;position:relative;font-size:15px;line-height:1.42;counter-increment:st}
+  .flow li{border-left:1px solid #e4dccb;border-top:3px solid #1e3a8a;padding-left:48px}
+  .steps,.flow{counter-reset:st}
+  .steps li::before,.flow li::before{content:counter(st);position:absolute;left:11px;top:8px;width:25px;height:25px;border-radius:999px;background:#0f294a;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .flow li p{margin:3px 0 0;font-size:14px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+  .metrics div{background:#fff;border:1px solid #e4dccb;border-top:3.5px solid #0f294a;border-radius:8px;padding:9px 8px;text-align:center}
+  .metrics strong{display:block;font-size:18px;color:#0f294a}.metrics small{font-size:13px;color:#475569}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px}
+  th,td{border:1px solid #d6cebe;padding:6px 9px;text-align:left}
+  th{background:#0f294a;color:#fff}
+  .warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;color:#78350f;margin-bottom:10px}
+  .badge{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:1px 8px;border-radius:4px;font-size:13px;font-weight:700}
+  .chk-item{background:#fff;border:1px solid #e4dccb;border-radius:8px;padding:8px 11px;font-size:14.5px;display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+  .pno{position:absolute;bottom:12px;right:26px;font-weight:700;color:#8a6a2a;font-size:15px}
+  .lp .pno{right:auto;left:26px}
+  .prep{position:absolute;bottom:13px;left:34px;font-size:13px;font-weight:600;color:#6b5324}
+  .lp .prep{left:auto;right:34px}
+  .nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(9,24,48,.94);border:1px solid #c9a24a;padding:7px 18px;border-radius:999px;color:#fff;font-size:14px}
+  .nav button{background:#c9a24a;color:#091830;border:0;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+  @media(max-width:900px){body{overflow:auto;height:auto;font-size:16px}.stage{position:static;padding:10px 10px 68px}.book,.book.open{width:100%!important;height:auto!important;transform:none!important;display:block}.pg{width:100%;height:auto;overflow:visible}.grid2,.grid3,.flow,.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="book" id="book"><section class="pg cover" data-chap="ಮುಖಪುಟ">
+      <div class="cov-in">
+        <div>
+          <p class="gov">ಕರ್ನಾಟಕ ಸರ್ಕಾರ · ತಾಂತ್ರಿಕ ಶಿಕ್ಷಣ ಇಲಾಖೆ (DTE)</p>
+          <p class="inst">Government Polytechnic, Sunkadakatte, Honnali</p>
+          <p class="dept">ವಾಹನ ತಂತ್ರಜ್ಞಾನ ವಿಭಾಗ (Department of Automobile Engineering)</p>
+        </div>
+        <div>
+          <h1>ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಮಾರ್ಗಸೂಚಿಗಳು</h1>
+          <p class="sub">16 ವಾರಗಳ ಕೈಗಾರಿಕಾ ತರಬೇತಿ · 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ವಿದ್ಯಾರ್ಥಿಗಳ ಕೈಪಿಡಿ</p>
+          <div class="rule"></div>
+        </div>
+        <div class="cov-tags">
+          <span>Engine</span><span>Transmission</span><span>Workshop</span><span>CAD Design</span><span>EV &amp; Diagnostics</span>
+        </div>
+        <div class="cov-foot">
+          <div>
+            <small>ಸಿದ್ಧಪಡಿಸಿದವರು (Prepared by)</small>
+            <strong>ASHOK M.G. · Dept. of Automobile Engg.</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="cov-yr">ಶೈಕ್ಷಣಿಕ ವರ್ಷ: 2026-27</div>
+            <button type="button" class="cov-open" onclick="go(1)">ಪುಸ್ತಕ ತೆರೆಯಿರಿ →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="pg lp" data-chap="ವಿಷಯ ಸೂಚಿ">
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ</span><span>ವಿಷಯ ಸೂಚಿ · 1/2</span></div>
+      <h2>ವಿಷಯ ಸೂಚಿ (ಭಾಗ 1 — ಮೂಲ ನಿಯಮಗಳು &amp; ಕ್ಷೇತ್ರಗಳು)</h2>
+      <ol class="toc">
+        <li><button type="button" onclick="go(3)"><span class="tn">01</span><span class="tt">ಪರಿಚಯ (Introduction)</span><span class="td"></span><span class="tp">ಪು. 3</span></button></li><li><button type="button" onclick="go(4)"><span class="tn">02</span><span class="tt">ತರಬೇತಿಯ ಉದ್ದೇಶಗಳು (Learning Outcomes)</span><span class="td"></span><span class="tp">ಪು. 4</span></button></li><li><button type="button" onclick="go(5)"><span class="tn">03</span><span class="tt">ಅಧಿಕೃತ DTE ರಚನೆ (16 ವಾರ · 640 ಗಂಟೆ · 400 ಅಂಕ)</span><span class="td"></span><span class="tp">ಪು. 5</span></button></li><li><button type="button" onclick="go(6)"><span class="tn">04</span><span class="tt">16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ತರಬೇತಿಯ ಹಂತಗಳು</span><span class="td"></span><span class="tp">ಪು. 6</span></button></li><li><button type="button" onclick="go(7)"><span class="tn">05</span><span class="tt">ವಿದ್ಯಾರ್ಥಿಗಳ ಅರ್ಹತೆ ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳು</span><span class="td"></span><span class="tp">ಪು. 7</span></button></li><li><button type="button" onclick="go(8)"><span class="tn">06</span><span class="tt">ವಿದ್ಯಾರ್ಥಿಗಳ ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</span><span class="td"></span><span class="tp">ಪು. 8</span></button></li><li><button type="button" onclick="go(9)"><span class="tn">07</span><span class="tt">Automobile Engineering ತರಬೇತಿ ಕ್ಷೇತ್ರಗಳು (A – G ಪಟ್ಟಿ)</span><span class="td"></span><span class="tp">ಪು. 9</span></button></li>
+      </ol>
+      <div class="quote">“640 ಗಂಟೆಗಳ ನೈಜ ಕೈಗಾರಿಕಾ ಅನುಭವ — ಸಿದ್ಧಾಂತದಿಂದ ವೃತ್ತಿಪರ ಎಂಜಿನಿಯರಿಂಗ್ ಕೌಶಲ್ಯದತ್ತ ಪಯಣ.”</div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">1</span>
+    </section>
+<section class="pg rp" data-chap="ವಿಷಯ ಸೂಚಿ">
+      <div class="rh"><span>ಸರ್ಕಾರಿ ಪಾಲಿಟೆಕ್ನಿಕ್, ಸುಂಕದಕಟ್ಟೆ, ಹೊನ್ನಾಳಿ</span><span>ವಿಷಯ ಸೂಚಿ · 2/2</span></div>
+      <h2>ವಿಷಯ ಸೂಚಿ (ಭಾಗ 2 — OJT, ಪರೀಕ್ಷೆ &amp; ದಾಖಲೆಗಳು)</h2>
+      <ol class="toc">
+        <li><button type="button" onclick="go(10)"><span class="tn">08</span><span class="tt">OJT-1 ಮಾರ್ಗಸೂಚಿ (ವಾರ 5–8) &amp; ಉದಾಹರಣೆಗಳು</span><span class="td"></span><span class="tp">ಪು. 10</span></button></li><li><button type="button" onclick="go(11)"><span class="tn">09</span><span class="tt">Use Case-1: Engine Overheating (ಭಾಗ 1 &amp; 2)</span><span class="td"></span><span class="tp">ಪು. 11</span></button></li><li><button type="button" onclick="go(13)"><span class="tn">10</span><span class="tt">OJT-2 ಮಾರ್ಗಸೂಚಿ (ವಾರ 9–12) &amp; Use Case-2: Brake System</span><span class="td"></span><span class="tp">ಪು. 13</span></button></li><li><button type="button" onclick="go(16)"><span class="tn">11</span><span class="tt">CIE (240 ಅಂಕ) &amp; SEE (160 ಅಂಕ) ಮೌಲ್ಯಮಾಪನ ಪದ್ಧತಿ</span><span class="td"></span><span class="tp">ಪು. 16</span></button></li><li><button type="button" onclick="go(18)"><span class="tn">12</span><span class="tt">ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು (PPE &amp; Workshop Safety)</span><span class="td"></span><span class="tp">ಪು. 18</span></button></li><li><button type="button" onclick="go(19)"><span class="tn">13</span><span class="tt">Daily Log Book (Format-4) &amp; ಅಧಿಕೃತ ನಮೂನೆಗಳು (1–4)</span><span class="td"></span><span class="tp">ಪು. 19</span></button></li><li><button type="button" onclick="go(21)"><span class="tn">14</span><span class="tt">ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ, FAQ &amp; ಸಮಾರೋಪ</span><span class="td"></span><span class="tp">ಪು. 21</span></button></li>
+      </ol>
+      <div class="metrics" style="margin-top:auto">
+        <div><strong>16 ವಾರ</strong><small>ಅವಧಿ</small></div>
+        <div><strong>640 ಗಂಟೆ</strong><small>ತರಬೇತಿ</small></div>
+        <div><strong>16 ಕ್ರೆಡಿಟ್</strong><small>6ನೇ ಸೆಮ್</small></div>
+        <div><strong>400 ಅಂಕ</strong><small>CIE + SEE</small></div>
+      </div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">2</span>
+    </section>
+<section class="pg lp" data-chap="ಪರಿಚಯ">
+      <div class="rh"><span>1. ಪರಿಚಯ</span><span>2026-27</span></div>
+      <h2>1. ಕೈಗಾರಿಕಾ ತರಬೇತಿಯ ಪರಿಚಯ</h2>
+      <div class="grid2">
+        <div class="card"><h3>ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಎಂದರೇನು?</h3><ul><li>5ನೇ ಸೆಮಿಸ್ಟರ್ ಬೂಟ್‌ಕ್ಯಾಂಪ್ ನಂತರ 6ನೇ ಸೆಮಿಸ್ಟರ್‌ನಲ್ಲಿ 16 ವಾರಗಳ (640 ಗಂಟೆ) ಪ್ರಾಯೋಗಿಕ ತರಬೇತಿ.</li><li>ವಾಹನ ಕ್ಷೇತ್ರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ನೈಜ ಕೈಗಾರಿಕಾ ಅನುಭವ.</li></ul></div>
+        <div class="card c2"><h3>16 ವಾರಗಳು ಏಕೆ ಅಗತ್ಯ?</h3><ul><li>ಸಂಸ್ಥೆಯ ಕಾರ್ಯವೈಖರಿ, ಕಾಲಮಿತಿ ಮತ್ತು ಗುರಿಗಳನ್ನು ಆಳವಾಗಿ ಅರಿಯಲು.</li><li>ಪ್ರಾಯೋಗಿಕ ದಕ್ಷತೆ ಬೆಳೆಸಿಕೊಂಡು ಉದ್ಯೋಗ ಪಡೆಯಲು.</li></ul></div>
+      </div>
+      <ol class="steps"><li><strong>ಕೈಗಾರಿಕಾ ಅನುಭವದ ಮಹತ್ವ (Importance of Industrial Exposure):</strong> ಕಾರ್ಪೊರೇಟ್ ಮತ್ತು ಕೈಗಾರಿಕಾ ಅನುಭವವಿಲ್ಲದ ಡಿಪ್ಲೊಮಾ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಕ್ಷೇತ್ರದ ನೈಜ ಅನುಭವ (On-field experience) ದೊರೆಯುವುದು ಅತ್ಯಂತ ನಿರ</li><li><strong>ತರಗತಿ ಸಿದ್ಧಾಂತ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಕೆಲಸದ ಸಂಬಂಧ (Theory vs Practical Work):</strong> ತರಗತಿಯಲ್ಲಿ ಕಲಿತ Internal Combustion Engines, Transmission Systems, Automotive Electricals, Braking Systems, CAD/CAM ಮತ್ತು Qua</li><li><strong>ಕಾರ್ಯಸ್ಥಳದ ಶಿಸ್ತು (Workplace Discipline):</strong> ನಿಗದಿತ ಸಮಯಕ್ಕೆ ಹಾಜರಾಗುವುದು, 100% ಹಾಜರಾತಿ ಕಾಯ್ದುಕೊಳ್ಳುವುದು, ಸಂಸ್ಥೆಯ ನಿಯಮಗಳು ಹಾಗೂ ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ಮಾನದಂಡಗಳನ್ನು (Safety Regula</li><li><strong>ಸಂವಹನ ಮತ್ತು ತಂಡದ ಕೆಲಸ (Communication and Teamwork):</strong> ಸಹೋದ್ಯೋಗಿಗಳು, ಹಿರಿಯ ತಂತ್ರಜ್ಞರು, ಮೇಲ್ವಿಚಾರಕರು (Supervisors) ಮತ್ತು ಗ್ರಾಹಕರೊಂದಿಗೆ ಸ್ಪಷ್ಟವಾಗಿ ಹಾಗೂ ಗೌರವಯುತವಾಗಿ ಸಂವಹನ ನಡೆಸುವುದು, ತ</li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">3</span>
+    </section>
+<section class="pg rp" data-chap="ಪರಿಚಯ">
+      <div class="rh"><span>2. ತರಬೇತಿಯ ಉದ್ದೇಶಗಳು</span><span>2026-27</span></div>
+      <h2>2. ತರಬೇತಿಯ ಉದ್ದೇಶಗಳು ಮತ್ತು 6 ಕಲಿಕಾ ಫಲಿತಾಂಶಗಳು</h2>
+      <p style="margin:0 0 8px;font-size:15.5px">DTE ಮಾರ್ಗಸೂಚಿಗಳಂತೆ 16 ವಾರಗಳ ತರಬೇತಿಯ ನಂತರ ವಿದ್ಯಾರ್ಥಿಗಳು ಸಾಧಿಸಬೇಕಾದ ಸಾಮರ್ಥ್ಯಗಳು:</p>
+      <ol class="flow"><li><strong>ಸೈದ್ಧಾಂತಿಕ ಜ್ಞಾನದ ಅನ್ವಯ (Apply Theoretical Knowledge)</strong><p>ಕೈಗಾರಿಕಾ ತರಬೇತಿಯಲ್ಲಿ ವಹಿಸಲಾದ ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವಾಗ ತರಗತಿಯಲ್ಲಿ ಕಲಿತ ಆಟೋಮೊಬೈಲ್ ಎಂಜಿನಿಯರಿಂಗ್ ಸೈದ್ಧಾಂತಿಕ ಜ್ಞಾನ ಮತ್ತು ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯಗಳನ್ನು ಸಮರ್ಪಕವಾಗಿ ಅನ್ವಯಿಸುವುದು.</p></li><li><strong>ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯಗಳ ಅಭಿವೃದ್ಧಿ (Develop Technical Skills)</strong><p>ನಿರ್ದಿಷ್ಟ ಕಾರ್ಯಾಗಾರ ಉಪಕರಣಗಳು, ಮಾಪನ ಸಾಧನಗಳು, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸ್ಕ್ಯಾನರ್‌ಗಳು, CAD ತಂತ್ರಾಂಶಗಳು ಹಾಗೂ ಪರೀಕ್ಷಾ ಸಲಕರಣೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಮತ್ತು ನಿಖರವಾಗಿ ಬಳಸುವ ಸಾಮರ್ಥ್ಯ ಬೆಳೆಸಿಕೊಳ್ಳುವುದು.</p></li><li><strong>ಮೃದು ಕೌಶಲ್ಯಗಳ ಪ್ರದರ್ಶನ (Demonstrate Soft Skills)</strong><p>ನಿಯೋಜಿತ ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವಾಗ ಸಮಯ ನಿರ್ವಹಣೆ (Time Management), ಧನಾತ್ಮಕ ಮನೋಭಾವ (Positive Attitude) ಮತ್ತು ಪರಿಣಾಮಕಾರಿ ಸಂವಹನ ಕೌಶಲ್ಯಗಳನ್ನು (Communication Skills) ಪ್ರದರ್ಶಿಸುವುದು.</p></li><li><strong>ದೈನಂದಿನ ದಾಖಲೆಗಳ ನಿರ್ವಹಣೆ (Maintain Daily Records)</strong><p>ಪ್ರತಿ ದಿನ ಮಾಡಿದ ಕೆಲಸ, ವೀಕ್ಷಣೆಗಳು, ರೇಖಾಚಿತ್ರಗಳು (Sketches) ಮತ್ತು ತಾಂತ್ರಿಕ ಚರ್ಚೆಗಳನ್ನು Daily Log Book ನಲ್ಲಿ ಕ್ರಮಬದ್ಧವಾಗಿ ದಾಖಲಿಸಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಸಹಿ ಪಡೆಯುವುದು.</p></li><li><strong>ಕೈಗಾರಿಕಾ Use Case ದಾಖಲಾತಿ (Document Industrial Use Cases)</strong><p>ತರಬೇತಿಯ ಅವಧಿಯಲ್ಲಿ ತಾವು ಕೆಲಸ ಮಾಡಿದ ನೈಜ ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗಳು ಅಥವಾ ಕಾರ್ಯಗಳ ಕುರಿತು Use Case-1 ಮತ್ತು Use Case-2 ಗಳನ್ನು ವೈಜ್ಞಾನಿಕವಾಗಿ ಹಾಗೂ ಪ್ರಮಾಣೀಕೃತ ರೂಪದಲ್ಲಿ ದಾಖಲಿಸುವುದು.</p></li><li><strong>ಕೈಗಾರಿಕಾ ಪದ್ಧತಿಗಳ ಅರಿವು (Understand Industrial Practices)</strong><p>ಸಂಸ್ಥೆಯ ರಚನೆ, ದೃಷ್ಟಿ ಮತ್ತು ಧ್ಯೇಯ (Vision &amp; Mission), ಗುಣಮಟ್ಟ ನಿಯಂತ್ರಣ, ಸುರಕ್ಷತಾ ನಿಯಮಗಳು ಮತ್ತು ಉತ್ಪನ್ನ/ಸೇವಾ ಮಾರುಕಟ್ಟೆ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಅರಿತುಕೊಳ್ಳುವುದು.</p></li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">4</span>
+    </section>
+<section class="pg lp" data-chap="16 ವಾರಗಳು">
+      <div class="rh"><span>3. ಅಧಿಕೃತ DTE ರಚನೆ</span><span>2026-27</span></div>
+      <h2>3. ತರಬೇತಿಯ ಅವಧಿ, ಗಂಟೆಗಳು ಮತ್ತು ಅಂಕಗಳು</h2>
+      <div class="metrics">
+        <div><strong>16 ವಾರಗಳು</strong><small>6ನೇ ಸೆಮಿಸ್ಟರ್</small></div>
+        <div><strong>640 ಗಂಟೆ</strong><small>ವಾರಕ್ಕೆ 40 ಗಂಟೆ</small></div>
+        <div><strong>16 ಕ್ರೆಡಿಟ್</strong><small>ಶೈಕ್ಷಣಿಕ ಕ್ರೆಡಿಟ್</small></div>
+        <div><strong>400 ಅಂಕ</strong><small>240 CIE + 160 SEE</small></div>
+      </div>
+      <table><thead><tr><th>ವಿವರಗಳು (Particulars)</th><th>ಅಧಿಕೃತ ನಿಯಮಗಳು (Requirements)</th></tr></thead><tbody>
+        <tr><td>ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಅವಧಿ (Internship Duration)</td><td><strong>16 ವಾರಗಳು (16 Weeks)</strong></td></tr><tr><td>ಸೆಮಿಸ್ಟರ್ (Semester)</td><td><strong>ಆರನೇ ಸೆಮಿಸ್ಟರ್ (Sixth Semester)</strong></td></tr><tr><td>ಒಟ್ಟು ತರಬೇತಿ ಗಂಟೆಗಳು (Total Hours)</td><td><strong>640 ಗಂಟೆಗಳು (640 Hours)</strong></td></tr><tr><td>ವಾರದ ಕೆಲಸದ ಗಂಟೆಗಳು (Working Hours)</td><td><strong>ವಾರಕ್ಕೆ 40 ಗಂಟೆಗಳು (40 Hours/Week)</strong></td></tr><tr><td>ಕ್ರೆಡಿಟ್‌ಗಳು (Credits)</td><td><strong>16 ಕ್ರೆಡಿಟ್‌ಗಳು (16 Credits)</strong></td></tr><tr><td>ಒಟ್ಟು ಮೌಲ್ಯಮಾಪನ ಅಂಕಗಳು (Total Assessment)</td><td><strong>400 ಅಂಕಗಳು (400 Marks)</strong></td></tr><tr><td>ರಚನಾತ್ಮಕ ಮೌಲ್ಯಮಾಪನ — CIE (Formative Assessment)</td><td><strong>240 ಅಂಕಗಳು (CIE-I: 80, CIE-II: 80, CIE-III: 80)</strong></td></tr><tr><td>ಸಾರಾಂಶಾತ್ಮಕ ಮೌಲ್ಯಮಾಪನ — SEE (Summative Assessment)</td><td><strong>160 ಅಂಕಗಳು (Presentation: 100 + Report: 60)</strong></td></tr>
+      </tbody></table>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">5</span>
+    </section>
+<section class="pg rp" data-chap="16 ವಾರಗಳು">
+      <div class="rh"><span>3 &amp; 7. 16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ</span><span>2026-27</span></div>
+      <h2>16 ವಾರಗಳ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ತರಬೇತಿಯ ಹಂತಗಳು</h2>
+      <ol class="steps"><li><strong>ಪೂರ್ವಸಿದ್ಧತೆ (ತರಬೇತಿ ಪೂರ್ವ) — ಅರ್ಜಿ, ಕೋರಿಕೆ ಪತ್ರ ಮತ್ತು ಒಪ್ಪಂದ:</strong> Format-1: ವಿದ್ಯಾರ್ಥಿ ತರಬೇತಿ ಅರ್ಜಿ ಸಲ್ಲಿಕೆ (TPO ಗೆ).</li><li><strong>ಹಂತ 1 (ವಾರ 1 – ವಾರ 4) — ಸಂಸ್ಥೆಯ ಪರಿಚಯ ಮತ್ತು ಅಧ್ಯಯನ (Organization Study):</strong> ಮೊದಲ ದಿನ ಸಂಸ್ಥೆಗೆ ಹಾಜರಾಗಿ Orientation ಪಡೆಯುವುದು. <span class="badge">CIE-I ಮೌಲ್ಯಮಾಪನ (4ನೇ ವಾರದ ಅಂತ್ಯ) · 80 ಅಂಕಗಳು</span></li><li><strong>ಹಂತ 2 (ವಾರ 5 – ವಾರ 8) — OJT-1 ಮತ್ತು Use Case-1:</strong> ಆಸಕ್ತಿಯ ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರು ವಹಿಸಿದ ಮೊದಲ ಉದ್ಯೋಗ ಪಾತ್ರದಲ್ಲಿ (OJT-1) ತಾಂತ್ರಿಕ ಕಾರ್ಯನಿರ್ವಹಣೆ. <span class="badge">CIE-II ಮೌಲ್ಯಮಾಪನ (8ನೇ ವಾರದ ಅಂತ್ಯ) · 80 ಅಂಕಗಳು</span></li><li><strong>ಹಂತ 3 (ವಾರ 9 – ವಾರ 12) — OJT-2 ಮತ್ತು Use Case-2:</strong> ಮತ್ತೊಂದು ಹೊಸ ಉದ್ಯೋಗ ಪಾತ್ರ ಅಥವಾ ಸುಧಾರಿತ ತಾಂತ್ರಿಕ ಕಾರ್ಯದಲ್ಲಿ (OJT-2) ಪಾಲ್ಗೊಳ್ಳುವಿಕೆ. <span class="badge">CIE-III ಮೌಲ್ಯಮಾಪನ (12ನೇ ವಾರದ ಅಂತ್ಯ) · 80 ಅಂಕಗಳು</span></li><li><strong>ಹಂತ 4 (ವಾರ 13 – ವಾರ 16 ಮತ್ತು ಅಂತಿಮ ಸಲ್ಲಿಕೆ) — ಉಳಿದ ತರಬೇತಿ ಚಟುವಟಿಕೆಗಳು, ಸಮಗ್ರ ವರದಿ ಮತ್ತು SEE:</strong> 13ರಿಂದ 16ನೇ ವಾರದವರೆಗೆ ಉಳಿದ ತರಬೇತಿ ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ 640 ಗಂಟೆಗಳನ್ನು ತಲುಪುವುದು. <span class="badge">SEE — ಸೆಮಿಸ್ಟರ್ ಅಂತ್ಯ ಪರೀಕ್ಷೆ (ತರಬೇತಿ ಪೂರ್ಣಗೊಂಡ ನಂತರ) · 160 ಅಂಕಗಳು</span></li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">6</span>
+    </section>
+<section class="pg lp" data-chap="ವಿದ್ಯಾರ್ಥಿ ನಿಯಮ">
+      <div class="rh"><span>4. ವಿದ್ಯಾರ್ಥಿಗಳ ಜವಾಬ್ದಾರಿಗಳು</span><span>2026-27</span></div>
+      <h2>4. ವಿದ್ಯಾರ್ಥಿಗಳ ಅರ್ಹತೆ ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳು</h2>
+      <div class="card" style="margin-bottom:8px"><strong>ಅರ್ಹತೆ:</strong> 5ನೇ ಸೆಮಿಸ್ಟರ್ ಬೂಟ್‌ಕ್ಯಾಂಪ್ ತರಬೇತಿ ಪಡೆದ 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ಆಟೋಮೊಬೈಲ್ ವಿದ್ಯಾರ್ಥಿಗಳು.</div>
+      <ol class="steps"><li>ತರಬೇತಿಯ ಮೊದಲ ದಿನದಂದೇ ಸಂಬಂಧಪಟ್ಟ ಕೈಗಾರಿಕಾ ಸಂಸ್ಥೆಗೆ ವರದಿ ಮಾಡಿಕೊಂಡು ಸಂಸ್ಥೆಯ ರಚನೆ, ಉತ್ಪನ್ನ ಮತ್ತು ಕಾರ್ಯತತ್ವವನ್ನು ಅಧ್ಯಯನ ಮಾಡಬೇಕು.</li><li>100% ಹಾಜರಾತಿ ಕಡ್ಡಾಯ; ಅನಿವಾರ್ಯ ರಜೆಗಳಿಗೆ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಪೂರ್ವಾನುಮತಿ ಪಡೆದು ಕಾಲೇಜಿನ Cohort Owner ಅವರಿಗೆ ತಿಳಿಸಬೇಕು.</li><li>ಸಂಸ್ಥೆಯ ಎಲ್ಲಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು (Safety Regulations), PPE ಹಾಗೂ ಶಿಸ್ತಿನ ನಿಯಮಾವಳಿಗಳನ್ನು ತಪ್ಪದೇ ಪಾಲಿಸಬೇಕು.</li><li>ಪ್ರತಿದಿನದ ಚಟುವಟಿಕೆಗಳನ್ನು A4 Daily Log Book ನಲ್ಲಿ ದಾಖಲಿಸಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಸಹಿ ಪಡೆಯಬೇಕು.</li><li>ನಿಯೋಜಿತ OJT-1 ಮತ್ತು OJT-2 ಕಾರ್ಯಗಳಲ್ಲಿ ಸಕ್ರಿಯವಾಗಿ ತೊಡಗಿ Use Case-1 ಹಾಗೂ Use Case-2 ದಾಖಲಿಸಬೇಕು.</li><li>CIE-I (4ನೇ ವಾರ), CIE-II (8ನೇ ವಾರ) ಮತ್ತು CIE-III (12ನೇ ವಾರ) ಮೌಲ್ಯಮಾಪನಗಳನ್ನು ಕ್ರಮವಾಗಿ ಪೂರ್ಣಗೊಳಿಸಬೇಕು.</li><li>ತರಬೇತಿ ನಂತರ Internship Certificate, Evaluation, Student Diary ಮತ್ತು ಅಂತಿಮ ವರದಿಯನ್ನು ಕಾಲೇಜಿಗೆ ಸಲ್ಲಿಸಬೇಕು.</li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">7</span>
+    </section>
+<section class="pg rp" data-chap="ವಿದ್ಯಾರ್ಥಿ ನಿಯಮ">
+      <div class="rh"><span>17. ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</span><span>2026-27</span></div>
+      <h2>17. ವಿದ್ಯಾರ್ಥಿಗಳ ದಿನನಿತ್ಯದ ಚಟುವಟಿಕೆಗಳು</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card "><h3>ಬೆಳಗ್ಗೆ — ಆಗಮನ ಮತ್ತು ಸಿದ್ಧತೆ (Arrival &amp; Briefing)</h3><ul><li>ನಿಗದಿತ ಸಮಯಕ್ಕಿಂತ 10–15 ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಕಾರ್ಯಾಗಾರ ಅಥವಾ ಘಟಕಕ್ಕೆ ಹಾಜರಾಗುವುದು.</li><li>ಕಡ್ಡಾಯವಾಗಿ ಸುರಕ್ಷತಾ ಶೂಗಳು (Safety Shoes), ಏಪ್ರನ್/ಯೂನಿಫಾರ್ಮ್ ಮತ್ತು ಅಗತ್ಯ PPE ಧರಿಸುವುದು.</li><li>ದೈನಂದಿನ ಲಾಗ್ ಪುಸ್ತಕದಲ್ಲಿ ಆಗಮನದ ಸಮಯ (Time of Arrival) ದಾಖಲಿಸುವುದು.</li></ul></div><div class="card c2"><h3>ಮಧ್ಯಾಹ್ನ — ಪ್ರಾಯೋಗಿಕ ಕಾರ್ಯನಿರ್ವಹಣೆ (Hands-on Execution)</h3><ul><li>ಮೇಲ್ವಿಚಾರಕರ ಅನುಮತಿ ಮತ್ತು ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ವಹಿಸಲಾದ OJT ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸುವುದು.</li><li>ಉಪಕರಣಗಳ ಬಳಕೆ, ಅಳತೆಗಳು (Measurements), ಟಾರ್ಕ್ ಮೌಲ್ಯಗಳು (Torque Values) ಮತ್ತು ರೋಗನಿರ್ಣಯ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಕರಡು ಪುಸ್ತಕದಲ್ಲಿ ಟಿಪ್ಪಣಿ ಮಾಡಿಕೊಳ್ಳುವುದು.</li><li>ತಾಂತ್ರಿಕ ಸಂದೇಹಗಳನ್ನು ಹಿರಿಯ ತಂತ್ರಜ್ಞರು ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರೊಂದಿಗೆ ಚರ್ಚಿಸಿ ಪರಿಹರಿಸಿಕೊಳ್ಳುವುದು.</li></ul></div><div class="card c3"><h3>ಸಂಜೆ — ದಾಖಲಾತಿ ಮತ್ತು ಸಹಿ (Logging &amp; Sign-off)</h3><ul><li>ದಿನದ ಮುಖ್ಯ ಚಟುವಟಿಕೆಗಳು, ವೀಕ್ಷಣೆಗಳು, ರೇಖಾಚಿತ್ರಗಳು (Sketches) ಮತ್ತು ತಾಂತ್ರಿಕ ಚರ್ಚೆಗಳನ್ನು Daily Log Book ನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯುವುದು.</li><li>ನಿರ್ಗಮನದ ಸಮಯ (Time of Departure) ನಮೂದಿಸಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಟಿಪ್ಪಣಿ ಹಾಗೂ ಸಹಿ ಪಡೆಯುವುದು.</li><li>Use Case-1 ಅಥವಾ Use Case-2 ಗೆ ಅಗತ್ಯವಿರುವ ಕಂಪನಿ-ಅನುಮೋದಿತ ದತ್ತಾಂಶ ಮತ್ತು ಛಾಯಾಚಿತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸಿಟ್ಟುಕೊಳ್ಳುವುದು.</li></ul></div>
+      </div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">8</span>
+    </section>
+<section class="pg lp" data-chap="ತರಬೇತಿ ಕ್ಷೇತ್ರಗಳು">
+      <div class="rh"><span>8. Automobile Engineering ಕ್ಷೇತ್ರಗಳು</span><span>2026-27</span></div>
+      <h2>8. ವಾಹನ ತಂತ್ರಜ್ಞಾನ ತರಬೇತಿ ಕ್ಷೇತ್ರಗಳು (ಪಟ್ಟಿ)</h2>
+      <ol class="steps">
+        <li><strong>A. ವಾಹನ ಉತ್ಪಾದನೆ</strong> <small style="color:#7a5a17">(Automobile Manufacturing)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ನ್ಯೂಮ್ಯಾಟಿಕ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರಿಕ್ ಟಾರ್ಕ್ ರೆಂಚ್‌ಗಳು (DC Nutrunners), ಓವರ್‌ಹೆಡ್ ಕನ್ವೇಯರ್ ಮತ್ತು AGV (Automated Guided Vehicles), ಸ್ಪಾಟ್ ವೆಲ್ಡಿಂಗ್ ಗನ್‌ಗಳು ಮತ್ತು ರೋಬೋಟಿಕ್ ಜಿಗ್ಸ್ (Jigs &amp; Fixtures)</li><li><strong>B. ವಾಹನ ಸೇವೆ ಮತ್ತು ನಿರ್ವಹಣೆ</strong> <small style="color:#7a5a17">(Automobile Service and Maintenance)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಟೂ-ಪೋಸ್ಟ್ ಮತ್ತು ಫೋರ್-ಪೋಸ್ಟ್ ಹೈಡ್ರಾಲಿಕ್ ಲಿಫ್ಟ್‌ಗಳು, OBD-II ಸ್ಕ್ಯಾನರ್, ಕಂಪ್ರೆಷನ್ ಟೆಸ್ಟರ್, ಕೂಲಿಂಗ್ ಸಿಸ್ಟಮ್ ಪ್ರೆಶರ್ ಟೆಸ್ಟರ್, 3D ವೀಲ್ ಅಲೈನ್‌ಮೆಂಟ್ ಯಂತ್ರ ಮತ್ತು ಡಿಜಿಟಲ್ ವೀಲ್ ಬ್ಯಾಲೆನ್ಸರ್</li><li><strong>C. ವಾಹನ ವಿದ್ಯುತ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್</strong> <small style="color:#7a5a17">(Automotive Electrical and Electronics)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಡಿಜಿಟಲ್ ಮಲ್ಟಿಮೀಟರ್, ಕ್ಲ್ಯಾಂಪ್ ಮೀಟರ್ ಮತ್ತು ಆಸಿಲೋಸ್ಕೋಪ್ (Oscilloscope), OEM ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸ್ಕ್ಯಾನರ್ ಮತ್ತು CAN-Bus ಅನಲೈಸರ್, ಬ್ಯಾಟರಿ ಲೋಡ್ ಟೆಸ್ಟರ್ ಮತ್ತು ಹೈಡ್ರೋಮೀಟರ್</li><li><strong>D. ವಿದ್ಯುತ್ ವಾಹನ ತಂತ್ರಜ್ಞಾನ</strong> <small style="color:#7a5a17">(Electric Vehicle Technology (EV))</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> CAT III / CAT IV ಇನ್ಸುಲೇಟೆಡ್ ಹ್ಯಾಂಡ್ ಟೂಲ್ಸ್ (1000V ರೇಟೆಡ್), ಹೈ-ವೋಲ್ಟೇಜ್ ಇನ್ಸುಲೇಷನ್ ರೆಸಿಸ್ಟೆನ್ಸ್ ಟೆಸ್ಟರ್ (Megger) ಮತ್ತು ಥರ್ಮಲ್ ಇಮೇಜಿಂಗ್ ಕ್ಯಾಮೆರಾ, EV ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸಾಫ್ಟ್‌ವೇರ್ ಮತ್ತು BMS ಡೇಟಾ ಲಾಗರ್</li><li><strong>E. ವಾಹನ ವಿನ್ಯಾಸ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್</strong> <small style="color:#7a5a17">(Automobile Design and Engineering (CAD))</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> CAD ವರ್ಕ್‌ಸ್ಟೇಷನ್‌ಗಳು (AutoCAD, SolidWorks, CATIA ತಂತ್ರಾಂಶ ಸಹಿತ), ಡಿಜಿಟಲ್ ವರ್ನಿಯರ್ ಕ್ಯಾಲಿಪರ್, ಮೈಕ್ರೋಮೀಟರ್, ಹೈಟ್ ಗೇಜ್ ಮತ್ತು ರೇಡಿಯಸ್ ಗೇಜ್, 3D ಸ್ಕ್ಯಾನರ್ ಅಥವಾ CMM (Coordinate Measuring Machine) ಡೇಟಾ (ಲಭ್ಯವಿದ್ದಲ್ಲಿ)</li><li><strong>F. ಪರೀಕ್ಷೆ ಮತ್ತು ಗುಣಮಟ್ಟ ನಿಯಂತ್ರಣ</strong> <small style="color:#7a5a17">(Testing and Quality Control)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಎಂಜಿನ್ ಡೈನಮೋಮೀಟರ್ / ಚಾಸಿಸ್ ಡೈನಮೋಮೀಟರ್, 5-ಗ್ಯಾಸ್ ಎಕ್ಸಾಸ್ಟ್ ಅನಲೈಸರ್ ಮತ್ತು ಡೀಸೆಲ್ ಸ್ಮೋಕ್ ಮೀಟರ್, ಗೋ / ನೋ-ಗೋ ಗೇಜ್‌ಗಳು, ಬೋರ್ ಗೇಜ್, ಪ್ರೊಫೈಲ್ ಪ್ರೊಜೆಕ್ಟರ್ ಮತ್ತು CMM</li><li><strong>G. ವಾಹನ ಪೂರಕ ಕೈಗಾರಿಕೆಗಳು</strong> <small style="color:#7a5a17">(Automotive Ancillary Industries)</small><br/><strong>ಸಾಧನಗಳು &amp; ಕಾರ್ಯ:</strong> ಇಂಡಕ್ಷನ್ ಫರ್ನೇಸ್, ಗ್ರೀನ್ ಸ್ಯಾಂಡ್ ಮಿಕ್ಸರ್ ಮತ್ತು ಮೋಲ್ಡಿಂಗ್ ಯಂತ್ರಗಳು, CNC ಲೇಥ್, VMC (Vertical Machining Center) ಮತ್ತು ಸಿಲಿಂಡ್ರಿಕಲ್ ಗ್ರೈಂಡರ್, ಹೈಡ್ರಾಲಿಕ್ ಮತ್ತು ಮೆಕ್ಯಾನಿಕಲ್ ಪವರ್ ಪ್ರೆಸ್‌ಗಳು</li>
+      </ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">9</span>
+    </section>
+<section class="pg rp" data-chap="OJT-1 &amp; UC-1">
+      <div class="rh"><span>9. OJT-1 ಮಾರ್ಗಸೂಚಿಗಳು</span><span>2026-27</span></div>
+      <h2>9. OJT-1 ಮಾರ್ಗಸೂಚಿಗಳು (ವಾರ 5–8)</h2>
+      <div class="card" style="margin-bottom:8px"><strong>ವಿದ್ಯಾರ್ಥಿಗಳ ಮುಖ್ಯ ಗಮನ:</strong> ಸಂಸ್ಥೆಯ ಕಾರ್ಯವೈಖರಿ, ಸುರಕ್ಷತಾ ನಿಯಮಗಳು ಮತ್ತು ಗುಣಮಟ್ಟದ ಮಾನದಂಡಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು. • ನಿಯೋಜಿಸಲಾದ ವಿಭಾಗದ (Assigned Department) ಕಾರ್ಯಹರಿವು, ಉಪಕರಣಗಳು ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡುವುದು. • ಆಯ್ದ ಉದ್ಯೋಗ ಪಾತ್ರಕ್ಕೆ (Job Role) ಸಂಬಂಧಿಸಿದ ದೈನಂದಿನ ತಾಂತ್ರಿಕ ಕರ್ತವ್ಯಗಳನ್ನು ಅರಿತುಕೊಳ್ಳುವುದು.</div>
+      <ol class="steps"><li><strong>ವಾಹನ ಎಂಜಿನ್ ಸರ್ವಿಸಿಂಗ್ (Automobile Engine Servicing):</strong> 4-ಸ್ಟ್ರೋಕ್ ಎಂಜಿನ್ ನಿರ್ವಹಣಾ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಟಾರ್ಕ್ ಮಾನದಂಡಗಳ ಪ್ರಾಯೋಗಿಕ ಹಿಡಿತ.</li><li><strong>ವಾಹನ ಟ್ರಾನ್ಸ್‌ಮಿಷನ್ ನಿರ್ವಹಣೆ (Vehicle Transmission Maintenance):</strong> ಕ್ಲಚ್ ಮತ್ತು ಟ್ರಾನ್ಸ್‌ಮಿಷನ್ ಘಟಕಗಳ ಸವೆತ ಗುರುತಿಸುವಿಕೆ ಹಾಗೂ ಜೋಡಣಾ ಕೌಶಲ್ಯ.</li><li><strong>ವಾಹನ ಬಿಡಿಭಾಗಗಳ CAD ಮಾಡೆಲಿಂಗ್ (CAD Modelling of Automobile Components):</strong> ಉತ್ಪಾದನಾ ಮಾನದಂಡಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ನಿಖರವಾದ 2D/3D CAD ರೇಖಾಚಿತ್ರ ತಯಾರಿಸುವ ಸಾಮರ್ಥ್ಯ.</li><li><strong>ವಾಹನ ವಿದ್ಯುತ್ ದೋಷ ನಿವಾರಣೆ (Automobile Electrical Troubleshooting):</strong> ಆಟೋಮೋಟಿವ್ ಸರ್ಕ್ಯೂಟ್ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ವೋಲ್ಟೇಜ್ ಡ್ರಾಪ್ ದೋಷ ಪತ್ತೆ ಕೌಶಲ್ಯ.</li><li><strong>ವಾಹನ ಗುಣಮಟ್ಟ ತಪಾಸಣೆ (Vehicle Quality Inspection):</strong> ಗುಣಮಟ್ಟದ ಮಾನದಂಡಗಳು, ದೋಷ ವರ್ಗೀಕರಣ ಮತ್ತು ತಪಾಸಣಾ ವರದಿ ತಯಾರಿಕೆ ಜ್ಞಾನ.</li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">10</span>
+    </section>
+<section class="pg lp" data-chap="OJT-1 &amp; UC-1">
+      <div class="rh"><span>10. Use Case-1 (ಭಾಗ 1)</span><span>2026-27</span></div>
+      <h2>10. Use Case-1: ವಾಹನ ಎಂಜಿನ್ ಅತಿಯಾಗಿ ಬಿಸಿಯಾಗುವಿಕೆ (Engine Overheating) – ತಪಾಸಣೆ ಮತ್ತು ದೋಷ ನಿವಾರಣೆ</h2>
+      <div class="warn">ಗಮನಿಸಿ: ಕೆಳಗಿನ ಅಂಕಿ-ಅಂಶಗಳು ವಿದ್ಯಾರ್ಥಿಗಳ ತಿಳುವಳಿಕೆಗಾಗಿ ನೀಡಲಾದ ಮಾದರಿ ದತ್ತಾಂಶಗಳಾಗಿವೆ; ಸಲ್ಲಿಕೆಯಲ್ಲಿ ನೈಜ ಕಂಪನಿ ದತ್ತಾಂಶ ಬಳಸಿ.</div>
+      <div class="card c3" style="margin-bottom:10px"><h3>ತಪಾಸಣಾ ಹಂತಗಳು (Cooling System Flow)</h3><ul><li>ರೇಡಿಯೇಟರ್ &amp; ಪ್ರೆಶರ್ ಕ್ಯಾಪ್ ಪರೀಕ್ಷೆ → ಥರ್ಮೋಸ್ಟಾಟ್ ವಾಲ್ವ್ (82°C–95°C) → ವಾಟರ್ ಪಂಪ್ &amp; ಕೂಲಿಂಗ್ ಫ್ಯಾನ್ → ಸಿಲಿಂಡರ್ ಹೆಡ್ ಗ್ಯಾಸ್ಕೆಟ್ ಒತ್ತಡ ಪರೀಕ್ಷೆ.</li></ul></div>
+      <ol class="steps">
+        <li><strong>ಸಮಸ್ಯೆ:</strong> 4-ಸಿಲಿಂಡರ್ ಪ್ಯಾಸೆಂಜರ್ ಕಾರ್ (ಮಾದರಿ ಉದಾಹರಣೆ: 1.2L MPFI ಪೆಟ್ರೋಲ್ ಎಂಜಿನ್, 68,500 ಕಿ.ಮೀ. ಚಲನೆ) 15–20 ನಿಮಿಷಗಳ ಟ್ರಾಫಿಕ್ ಚಾಲನೆಯ ನಂತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಎಂಜಿನ್ ಕೂಲಂಟ್ ತಾಪಮಾನ ಎಚ್ಚರಿಕೆ ...</li>
+        <li><strong>ಉಪಕರಣಗಳು:</strong> OBD-II ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸ್ಕ್ಯಾನರ್ (ECT ಸೆನ್ಸರ್ ಲೈವ್ ಡೇಟಾ ಓದಲು), ಕೂಲಿಂಗ್ ಸಿಸ್ಟಮ್ ಪ್ರೆಶರ್ ಟೆಸ್ಟರ್ ಕಿಟ್ (ಅಡಾಪ್ಟರ್ ಸಹಿತ), ಇನ್‌ಫ್ರಾರೆಡ್ (IR) ಥರ್ಮಾಮೀಟರ್ / ಥರ್ಮಲ್ ಗನ್, ಡಿಜಿಟಲ್ ಮಲ್ಟಿಮೀಟರ್ ಮತ್ತು ರಿಲೇ ಟೆಸ್ಟರ್</li>
+      </ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">11</span>
+    </section>
+<section class="pg rp" data-chap="OJT-1 &amp; UC-1">
+      <div class="rh"><span>10. Use Case-1 (ಭಾಗ 2)</span><span>2026-27</span></div>
+      <h2>Use Case-1: ಪರೀಕ್ಷಾ ದತ್ತಾಂಶ ಮತ್ತು ತೀರ್ಮಾನ (ಮಾದರಿ)</h2>
+      <table><thead><tr><th>ಪರೀಕ್ಷಾ ಅಂಶ</th><th>ನಿಗದಿತ ಮೌಲ್ಯ</th><th>ದುರಸ್ತಿ ಪೂರ್ವ</th><th>ದುರಸ್ತಿ ನಂತರ</th></tr></thead><tbody>
+        <tr><td>ರೇಡಿಯೇಟರ್ ಕ್ಯಾಪ್ ಹೋಲ್ಡಿಂಗ್ ಪ್ರೆಶರ್</td><td>1.1 bar (16 psi)</td><td style="color:#b91c1c">0.7 bar (ಸೀಲ್ ಸೋರಿಕೆ)</td><td style="color:#047857;font-weight:700">1.1 bar (ಸ್ಥಿರ)</td></tr><tr><td>ಥರ್ಮೋಸ್ಟಾಟ್ ತೆರೆಯುವ ತಾಪಮಾನ</td><td>82°C (ಸಂಪೂರ್ಣ ತೆರೆತ: 95°C, ≥8 mm)</td><td style="color:#b91c1c">96°C (ಭಾಗಶಃ ತೆರೆತ: 2 mm)</td><td style="color:#047857;font-weight:700">82.5°C (ಸಂಪೂರ್ಣ: 8.5 mm)</td></tr><tr><td>ಕೂಲಿಂಗ್ ಫ್ಯಾನ್ ಆನ್ ತಾಪಮಾನ</td><td>94°C – 98°C</td><td style="color:#b91c1c">104°C (ರಿಲೇ ವಿಳಂಬ)</td><td style="color:#047857;font-weight:700">95°C</td></tr><tr><td>20 ನಿಮಿಷ ಐಡ್ಲಿಂಗ್/ರೋಡ್ ಟೆಸ್ಟ್ ECT</td><td>85°C – 95°C</td><td style="color:#b91c1c">109°C (ಓವರ್‌ಹೀಟ್ ಎಚ್ಚರಿಕೆ)</td><td style="color:#047857;font-weight:700">91°C (ಸ್ಥಿರ)</td></tr><tr><td>ಕೂಲಂಟ್ ಮಿಶ್ರಣ ಸಾಂದ್ರತೆ</td><td>50% ಕೂಲಂಟ್ : 50% ಡಿಸ್ಟಿಲ್ಡ್ ನೀರು</td><td style="color:#b91c1c">ಕಲುಷಿತ ಮತ್ತು ಕಡಿಮೆ ಮಟ್ಟ</td><td style="color:#047857;font-weight:700">50:50 ನಿಖರ ಮಿಶ್ರಣ (-35°C ರಕ್ಷಣೆ)</td></tr>
+      </tbody></table>
+      <ol class="steps" style="margin-top:10px">
+        <li><strong>ಮೂಲ ಕಾರಣ:</strong> ಪ್ರಾಥಮಿಕ ಮೂಲ ಕಾರಣ (Primary Root Cause): ತುಕ್ಕು ಮತ್ತು ಕೆಸರು ಸಂಗ್ರಹದಿಂದ ಥರ್ಮೋಸ್ಟಾಟ್ ವಾಲ್ವ್ ಜಾಮ್ ಆಗಿದ್ದು, ಬಿಸಿ ಕೂಲಂಟ್ ರೇಡಿಯೇಟರ್‌ಗೆ ಹರಿಯದಂತೆ ತಡೆಯೊಡ್ಡಿತ್ತು.</li>
+        <li><strong>ಸರಿಪಡಿಸುವ ಕ್ರಮ:</strong> ರೇಡಿಯೇಟರ್ ಮತ್ತು ಎಂಜಿನ್ ವಾಟರ್ ಜಾಕೆಟ್‌ಗಳನ್ನು ಡೀಸ್ಕೇಲಿಂಗ್/ಫ್ಲಷಿಂಗ್ ದ್ರಾವಣದಿಂದ ಸ್ವಚ್ಛಗೊಳಿಸಲಾಯಿತು. · OEM ನಿಗದಿತ ಹೊಸ ಥರ್ಮೋಸ್ಟಾಟ್ ವಾಲ್ವ್, ಗ್ಯಾಸ್ಕೆಟ್, 1.1 bar ರೇಡಿಯೇಟರ್ ಪ್ರೆಶರ್ ಕ್ಯಾಪ್ ಮತ್ತು ಹೊಸ ಫ್ಯಾನ್ ರಿಲೇ ಅಳವಡಿಸಲಾಯಿತು.</li>
+        <li><strong>ತೀರ್ಮಾನ:</strong> ದುರಸ್ತಿಯ ನಂತರ ಎಂಜಿನ್ ಅನ್ನು 30 ನಿಮಿಷಗಳ ಕಾಲ ಐಡ್ಲಿಂಗ್ ಮತ್ತು 15 ಕಿ.ಮೀ. ಟ್ರಾಫಿಕ್ ರಸ್ತೆ ಪರೀಕ್ಷೆಗೆ ಒಳಪಡಿಸಲಾಯಿತು. OBD-II ಸ್ಕ್ಯಾನರ್‌ನಲ್ಲಿ ECT ತಾಪಮಾನವು 88°C ರಿಂದ 95°C ನಡುವೆ ಸ್ಥಿರವಾಗಿತ್ತು. 95°C ತಲ</li>
+      </ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">12</span>
+    </section>
+<section class="pg lp" data-chap="OJT-2 &amp; UC-2">
+      <div class="rh"><span>11. OJT-2 ಮಾರ್ಗಸೂಚಿಗಳು</span><span>2026-27</span></div>
+      <h2>11. OJT-2 ಮಾರ್ಗಸೂಚಿಗಳು (ವಾರ 9–12)</h2>
+      <div class="grid3" style="margin-top:0;margin-bottom:10px">
+        <div class="card "><h3>ಸುಧಾರಿತ ತಾಂತ್ರಿಕ ಜವಾಬ್ದಾರಿ </h3><p>ಮೊದಲ 8 ವಾರಗಳಲ್ಲಿ ಗಳಿಸಿದ ಮೂಲಭೂತ ಪರಿಚಯದ ಆಧಾರದ ಮೇಲೆ, OJT-2 ನಲ್ಲಿ ಹೆಚ್ಚು ಸಂಕೀರ್ಣವಾದ ಘಟಕಗಳು (ಉದಾ: EC</p></div><div class="card c2"><h3>ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿ ಸ್ವತಂತ್ರ ಕಾರ್ಯನಿರ್ವಹಣೆ </h3><p>ಕೇವಲ ವೀಕ್ಷಕರಾಗಿರದೆ, ಸುರಕ್ಷತಾ ಅನುಮತಿ ಮತ್ತು ಮೇಲ್ವಿಚಾರಕರ ಮಾರ್ಗದರ್ಶನದ ಅಡಿಯಲ್ಲಿ ನಿಯತಕಾಲಿಕ ತಪಾಸಣೆ, ಮಾ</p></div><div class="card c3"><h3>ಕೈಗಾರಿಕಾ ಸಮಸ್ಯೆ ಪರಿಹಾರ </h3><p>ಪುನರಾವರ್ತಿತ ತಾಂತ್ರಿಕ ದೋಷಗಳು, ಗ್ರಾಹಕರ ದೂರುಗಳು ಅಥವಾ ಉತ್ಪಾದನಾ ಅಡೆತಡೆಗಳನ್ನು Root Cause Analysis (RC</p></div>
+      </div>
+      <ol class="steps"><li><strong>ಸುಧಾರಿತ ಎಂಜಿನ್ ರೋಗನಿರ್ಣಯ (Advanced Engine Diagnosis):</strong> ಆಧುನಿಕ ಎಲೆಕ್ಟ್ರಾನಿಕ್ ನಿಯಂತ್ರಿತ ಎಂಜಿನ್‌ಗಳ ಸಂಕೀರ್ಣ ದೋಷಗಳನ್ನು ಪತ್ತೆಹಚ್ಚುವ ಸಾಮರ್ಥ್ಯ.</li><li><strong>ಟ್ರಾನ್ಸ್‌ಮಿಷನ್ ಅಸೆಂಬ್ಲಿ ಮತ್ತು ತಪಾಸಣೆ (Transmission Assembly and Inspection):</strong> ಪ್ರಿಸಿಷನ್ ಅಸೆಂಬ್ಲಿ ಅಳತೆಗಳು ಮತ್ತು ಪವರ್‌ಟ್ರೇನ್ ಗುಣಮಟ್ಟ ಖಾತ್ರಿಪಡಿಸುವ ಕೌಶಲ್ಯ.</li><li><strong>EV ಬ್ಯಾಟರಿ ಮತ್ತು ಮೋಟಾರ್ ವ್ಯವಸ್ಥೆಗಳು (EV Battery and Motor Systems):</strong> ವಿದ್ಯುತ್ ವಾಹನಗಳ ಹೈ-ವೋಲ್ಟೇಜ್ ಸುರಕ್ಷತೆ ಮತ್ತು BMS-ಮೋಟಾರ್ ರೋಗನಿರ್ಣಯ ಕೌಶಲ್ಯ.</li><li><strong>CAD ಆಧಾರಿತ ವಾಹನ ಘಟಕ ವಿನ್ಯಾಸ (CAD-based Automobile Component Design):</strong> ಕೈಗಾರಿಕಾ ಉತ್ಪಾದನೆಗೆ ಸಿದ್ಧವಾದ ಸಂಪೂರ್ಣ ಅಸೆಂಬ್ಲಿ ಮತ್ತು ಡೀಟೇಲ್ ಡ್ರಾಯಿಂಗ್‌ಗಳ ಸಿದ್ಧತೆ.</li><li><strong>ವಾಹನ ಗುಣಮಟ್ಟ ನಿಯಂತ್ರಣ ಮತ್ತು ತಪಾಸಣೆ (Automotive Quality Control and Inspection):</strong> ದತ್ತಾಂಶ ಆಧಾರಿತ ಗುಣಮಟ್ಟ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ತಿರಸ್ಕಾರ (Rejection) ಕಡಿತ ತಂತ್ರಜ್ಞಾನ.</li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">13</span>
+    </section>
+<section class="pg rp" data-chap="OJT-2 &amp; UC-2">
+      <div class="rh"><span>12. Use Case-2 (ಭಾಗ 1)</span><span>2026-27</span></div>
+      <h2>12. Use Case-2: ವಾಹನ ಬ್ರೇಕ್ ವ್ಯವಸ್ಥೆಯ ತಪಾಸಣೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಮೌಲ್ಯಮಾಪನ</h2>
+      <div class="warn">ಗಮನಿಸಿ: ಕೆಳಗಿನ ಅಳತೆಗಳು ಕೇವಲ ಮಾದರಿ ದತ್ತಾಂಶಗಳಾಗಿವೆ; ಅಂತಿಮ ಸಲ್ಲಿಕೆಯಲ್ಲಿ ನೈಜ ಕಂಪನಿ ದಾಖಲೆಗಳನ್ನು ನಮೂದಿಸಿ.</div>
+      <div class="card c2" style="margin-bottom:10px"><h3>ಬ್ರೇಕ್ ತಪಾಸಣಾ ಕ್ರಮ (Brake Inspection Flow)</h3><ul><li>ಮಾಸ್ಟರ್ ಸಿಲಿಂಡರ್ &amp; DOT-4 ದ್ರವ ತೇವಾಂಶ → ಮುಂಭಾಗದ ಡಿಸ್ಕ್ ಪ್ಯಾಡ್ &amp; ರೋಟರ್ Runout → ಹಿಂಭಾಗದ ಡ್ರಮ್ ಲೈನರ್ → ABS ವ್ಹೀಲ್ ಸ್ಪೀಡ್ ಸೆನ್ಸರ್ &amp; ರೋಡ್ ಟೆಸ್ಟ್.</li></ul></div>
+      <ol class="steps">
+        <li><strong>ಸಮಸ್ಯೆ:</strong> ಮುಂಭಾಗದ ಡಿಸ್ಕ್ ಮತ್ತು ಹಿಂಭಾಗದ ಡ್ರಮ್ ಹೈಡ್ರಾಲಿಕ್ ಬ್ರೇಕ್ (ABS ಸಹಿತ) ಹೊಂದಿರುವ ಹ್ಯಾಚ್‌ಬ್ಯಾಕ್ ವಾಹನದಲ್ಲಿ (ಮಾದರಿ ಉದಾಹರಣೆ: 52,000 ಕಿ.ಮೀ. ಚಲನೆ) ಬ್ರೇಕ್ ಹಾಕುವಾಗ ಬ್ರೇಕ್ ಪೆಡಲ್ ಸ್ಪಂಜಿನಂತೆ (Sp...</li>
+        <li><strong>ಉಪಕರಣಗಳು:</strong> ಟೂ-ಪೋಸ್ಟ್ ಹೈಡ್ರಾಲಿಕ್ ವಾಹನ ಲಿಫ್ಟ್ ಮತ್ತು ವೀಲ್ ಚಾಕ್ಸ್, ಮೈಕ್ರೋಮೀಟರ್ (ಬ್ರೇಕ್ ಡಿಸ್ಕ್ ದಪ್ಪ ಅಳೆಯಲು) ಮತ್ತು ವರ್ನಿಯರ್ ಕ್ಯಾಲಿಪರ್ (ಪ್ಯಾಡ್ ಮತ್ತು ಲೈನಿಂಗ್ ದಪ್ಪ), ಡಯಲ್ ಗೇಜ್ ಮತ್ತು ಮ್ಯಾಗ್ನೆಟಿಕ್ ಬೇಸ್ (ಡಿಸ್ಕ್ ರನ್-ಔಟ್ ಅಳೆಯಲು), ಡಿಜಿಟಲ್ ಬ್ರೇಕ್ ಫ್ಲೂಯಿಡ್ ಮಾಯಿಶ್ಚರ್ ಟೆಸ್ಟರ್ (DOT-4)</li>
+      </ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">14</span>
+    </section>
+<section class="pg lp" data-chap="OJT-2 &amp; UC-2">
+      <div class="rh"><span>12. Use Case-2 (ಭಾಗ 2)</span><span>2026-27</span></div>
+      <h2>Use Case-2: ದತ್ತಾಂಶ ಕೋಷ್ಟಕ ಮತ್ತು ತೀರ್ಮಾನ (ಮಾದರಿ)</h2>
+      <table><thead><tr><th>ಪರೀಕ್ಷಾ ಅಂಶ</th><th>ನಿಗದಿತ ಮೌಲ್ಯ</th><th>ದುರಸ್ತಿ ಪೂರ್ವ</th><th>ದುರಸ್ತಿ ನಂತರ</th></tr></thead><tbody>
+        <tr><td>ಬ್ರೇಕ್ ಫ್ಲೂಯಿಡ್ ತೇವಾಂಶ (DOT-4)</td><td>&lt; 1.5% (ಸುರಕ್ಷಿತ ಮಿತಿ &lt; 2%)</td><td style="color:#b91c1c">3.6% (ಬದಲಾವಣೆ ಅಗತ್ಯ)</td><td style="color:#047857;font-weight:700">0.2% (ಹೊಸ DOT-4 ಫ್ಲೂಯಿಡ್)</td></tr><tr><td>ಮುಂಭಾಗದ ಬ್ರೇಕ್ ಪ್ಯಾಡ್ ದಪ್ಪ</td><td>ಹೊಸದು: 10.0 mm (ಕನಿಷ್ಠ: 2.0 mm)</td><td style="color:#b91c1c">ಬಲ: 3.1 mm (ಅಸಮಾನ), ಎಡ: 5.4 mm</td><td style="color:#047857;font-weight:700">ಎರಡೂ ಬದಿ: 10.0 mm (ಹೊಸ ಸೆಟ್)</td></tr><tr><td>ಡಿಸ್ಕ್ ರೋಟರ್ ದಪ್ಪ (FL / FR)</td><td>ನಾಮಿನಲ್: 22.0 mm (ಕನಿಷ್ಠ ಮಿತಿ: 20.0 mm)</td><td style="color:#b91c1c">FL: 21.1 mm, FR: 21.2 mm</td><td style="color:#047857;font-weight:700">21.1 mm / 21.2 mm (ಮಿತಿಯಲ್ಲಿದೆ)</td></tr><tr><td>ಡಿಸ್ಕ್ ರನ್-ಔಟ್ (Lateral Run-out)</td><td>≤ 0.05 mm</td><td style="color:#b91c1c">0.08 mm (ಹಬ್ ತುಕ್ಕು ಕಾರಣ)</td><td style="color:#047857;font-weight:700">0.03 mm (ಹಬ್ ಫೇಸ್ ಸ್ವಚ್ಛಗೊಳಿಸಿದ ನಂತರ)</td></tr><tr><td>ಮುಂಭಾಗದ ಎಡ-ಬಲ ಬ್ರೇಕ್ ಬಲ ವ್ಯತ್ಯಾಸ</td><td>≤ 15% (ಸಮತೋಲಿತ ಬ್ರೇಕಿಂಗ್)</td><td style="color:#b91c1c">28% ವ್ಯತ್ಯಾಸ (ಎಡಕ್ಕೆ ಎಳೆಯುವಿಕೆ)</td><td style="color:#047857;font-weight:700">4% ವ್ಯತ್ಯಾಸ (ನೇರ ನಿಲುಗಡೆ)</td></tr>
+      </tbody></table>
+      <ol class="steps" style="margin-top:10px">
+        <li><strong>ಮೂಲ ಕಾರಣ:</strong> ಕ್ಯಾಲಿಪರ್ ಗೈಡ್ ಪಿನ್ ಡಸ್ಟ್ ಬೂಟ್ ಸವೆದು ನೀರು ಪ್ರವೇಶಿಸಿದ್ದರಿಂದ ಗೈಡ್ ಪಿನ್ ತುಕ್ಕು ಹಿಡಿದು ಜಾಮ್ ಆಗಿತ್ತು; ಇದರಿಂದ ಬಲ ಮುಂಭಾಗದ ಬ್ರೇಕ್ ಪೂರ್ಣ ಬಲವನ್ನು ಅನ್ವಯಿಸದೆ ವಾಹನ ಎಡಕ್ಕೆ ಎಳೆಯುತ್ತಿತ್ತು.</li>
+        <li><strong>ಸರಿಪಡಿಸುವ ಕ್ರಮ:</strong> ಎರಡೂ ಮುಂಭಾಗದ ಕ್ಯಾಲಿಪರ್ ಗೈಡ್ ಪಿನ್ ಮತ್ತು ಡಸ್ಟ್ ಬೂಟ್ ಕಿಟ್ ಬದಲಾಯಿಸಿ ಸಿಲಿಕೋನ್ ಗ್ರೀಸ್ ಹಚ್ಚಲಾಯಿತು. · ಹಬ್ ಮೌಂಟಿಂಗ್ ಮೇಲ್ಮೈಯಲ್ಲಿನ ತುಕ್ಕು ಸ್ವಚ್ಛಗೊಳಿಸಿ ಡಿಸ್ಕ್ ರನ್-ಔಟ್ ಅನ್ನು 0.03 mm ಗೆ ಇಳಿಸಲಾಯಿತು.</li>
+        <li><strong>ತೀರ್ಮಾನ:</strong> ದುರಸ್ತಿಯ ನಂತರ ಬ್ರೇಕ್ ಪೆಡಲ್ ದೃಢವಾಗಿ (Firm Pedal) ಮರಳಿತು. 40 km/h ವೇಗದಲ್ಲಿ ಸುರಕ್ಷಿತ ಪರೀಕ್ಷಾ ಟ್ರ್ಯಾಕ್‌ನಲ್ಲಿ ತುರ್ತು ಬ್ರೇಕ್ ಹಾಕಿದಾಗ ವಾಹನವು ಯಾವುದೇ ಪಕ್ಕಕ್ಕೆ ಎಳೆಯದೆ ನೇರ ರೇಖೆಯಲ್ಲಿ ನಿಂತಿತು. ಮುಂಭಾ</li>
+      </ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">15</span>
+    </section>
+<section class="pg rp" data-chap="CIE &amp; SEE">
+      <div class="rh"><span>13–15. CIE ಮೌಲ್ಯಮಾಪನ (240 ಅಂಕ)</span><span>2026-27</span></div>
+      <h2>CIE-I, CIE-II &amp; CIE-III (240 ಅಂಕಗಳು)</h2>
+      <div class="warn">ಕಡ್ಡಾಯ ಅರ್ಹತೆ: CIE-I → CIE-II → CIE-III ಕ್ರಮದಲ್ಲಿ ಪೂರ್ಣಗೊಳಿಸಿದ ವಿದ್ಯಾರ್ಥಿಗಳು ಮಾತ್ರ SEE ಪರೀಕ್ಷೆಗೆ ಅರ್ಹರು.</div>
+      <ol class="steps"><li><strong>CIE-I ಮೌಲ್ಯಮಾಪನ (4ನೇ ವಾರದ ಅಂತ್ಯದಲ್ಲಿ (End of 4th Week)) — 80 ಅಂಕಗಳು:</strong> ತರಬೇತಿ ಮೇಲ್ವಿಚಾರಕರಿಗೆ ವರದಿ ಸಲ್ಲಿಸುವುದು ಮತ್ತು ಅದರ ಪ್ರತಿಯನ್ನು Co (50 ಅಂಕ) | ಸಂಸ್ಥೆಯ ಪ್ರೊಫೈಲ್ ಕುರಿತು ಪ್ರದರ್ಶನ ನೀಡುವುದು (Presentation on Org (30 ಅಂಕ)</li><li><strong>CIE-II ಮೌಲ್ಯಮಾಪನ (8ನೇ ವಾರದ ಅಂತ್ಯದಲ್ಲಿ (End of 8th Week)) — 80 ಅಂಕಗಳು:</strong> ಮುಂದಿನ ನಾಲ್ಕು ವಾರಗಳ ಅವಧಿಗೆ ಆಸಕ್ತಿಯ ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರು ವಹಿಸಿದ ಒಂ (50 ಅಂಕ) | ವಿದ್ಯಾರ್ಥಿಯು ಕೆಲಸ ಮಾಡುತ್ತಿರುವ ಒಂದು ಕಾರ್ಯದ ಕುರಿತು Use Case-1 ದಾ (30 ಅಂಕ)</li><li><strong>CIE-III ಮೌಲ್ಯಮಾಪನ (12ನೇ ವಾರದ ಅಂತ್ಯದಲ್ಲಿ (End of 12th Week)) — 80 ಅಂಕಗಳು:</strong> ಮುಂದಿನ ನಾಲ್ಕು ವಾರಗಳ ಅವಧಿಗೆ ಮತ್ತೊಂದು ಆಸಕ್ತಿಯ ಅಥವಾ ಮೇಲ್ವಿಚಾರಕರು  (50 ಅಂಕ) | ವಿದ್ಯಾರ್ಥಿಯು ಕೆಲಸ ಮಾಡುತ್ತಿರುವ ಮತ್ತೊಂದು ಕಾರ್ಯದ ಕುರಿತು Use Case- (30 ಅಂಕ)</li></ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">16</span>
+    </section>
+<section class="pg lp" data-chap="CIE &amp; SEE">
+      <div class="rh"><span>16. SEE ಪರೀಕ್ಷೆ (160 ಅಂಕ)</span><span>2026-27</span></div>
+      <h2>16. SEE — ಸೆಮಿಸ್ಟರ್ ಅಂತ್ಯ ಪರೀಕ್ಷೆ (Semester End Examination) — 160 ಅಂಕಗಳು</h2>
+      <div class="card" style="margin-bottom:10px">ಪರೀಕ್ಷಾ ಮಂಡಳಿ (Panel of Examiners): Cohort Owner ಮತ್ತು External Subject Expert (ಬಾಹ್ಯ ವಿಷಯ ತಜ್ಞರು) ಅವರನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಇಬ್ಬರೂ ಪ್ರತ್ಯೇಕವಾಗಿ ಸೂಕ್ತ ರೂಬ್ರಿಕ್ಸ್ ಬಳಸಿ ಮೌಲ್ಯಮಾಪನ ಮಾಡುತ್ತಾರೆ ಮತ್ತು ಸರಾಸರಿ ಅಂಕಗಳನ್ನು (Average Marks) ಅಂತಿಮ ಪಟ್ಟಿಯಲ್ಲಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ.</div>
+      <table><thead><tr><th>SEE ಮೌಲ್ಯಮಾಪನ ಘಟಕಗಳು</th><th style="width:90px;text-align:right">ಅಂಕಗಳು</th></tr></thead><tbody>
+        <tr><td>1. ಸಂಸ್ಥೆಯ ಅವಲೋಕನ, ದೃಷ್ಟಿ, ಧ್ಯೇಯ, ರಚನೆ, ಸಿಬ್ಬಂದಿ ಪಾತ್ರ/ಜವಾಬ್ದಾರಿ, ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಕಾರ್ಯಕ್ಷಮತೆ (Organization Profile)</td><td style="text-align:right"><strong>20</strong></td></tr><tr><td>2. OJT-1 ಅವಧಿಯಲ್ಲಿ ನಿರ್ವಹಿಸಿದ ಪಾತ್ರ ಮತ್ತು ತಾಂತ್ರಿಕ ಜ್ಞಾನ/ಕೌಶಲ್ಯ ಅನ್ವಯಿಸುವ ಸಾಮರ್ಥ್ಯ (OJT-1)</td><td style="text-align:right"><strong>20</strong></td></tr><tr><td>3. Use Case-1 ಪ್ರದರ್ಶನ ಮತ್ತು ತಾಂತ್ರಿಕ ವಿಶ್ಲೇಷಣೆ (Use Case-1)</td><td style="text-align:right"><strong>20</strong></td></tr><tr><td>4. OJT-2 ಅವಧಿಯಲ್ಲಿ ನಿರ್ವಹಿಸಿದ ಪಾತ್ರ ಮತ್ತು ತಾಂತ್ರಿಕ ಜ್ಞಾನ/ಕೌಶಲ್ಯ ಅನ್ವಯಿಸುವ ಸಾಮರ್ಥ್ಯ (OJT-2)</td><td style="text-align:right"><strong>20</strong></td></tr><tr><td>5. Use Case-2 ಪ್ರದರ್ಶನ ಮತ್ತು ತಾಂತ್ರಿಕ ವಿಶ್ಲೇಷಣೆ (Use Case-2)</td><td style="text-align:right"><strong>20</strong></td></tr>
+        <tr style="background:#f1f5f9;font-weight:700"><td>ಪ್ರದರ್ಶನ ಉಪ-ಒಟ್ಟು (Presentation Total)</td><td style="text-align:right">100</td></tr>
+        <tr><td>ಸಮಗ್ರ ಕೈಗಾರಿಕಾ ತರಬೇತಿ ವರದಿಯ ಮೌಲ್ಯಮಾಪನ (Organization Profile, OJT-1, OJT-2, Use Case-1, Use Case-2 ಮತ್ತು ಸಂಸ್ಥೆಗೆ ನೀಡಿದ ಕೊಡುಗೆಯ ಮೇಲೆ ವಿಶೇಷ ಗಮನ).</td><td style="text-align:right"><strong>60</strong></td></tr>
+        <tr style="background:#0f294a;color:#fff;font-weight:700"><td>SEE ಒಟ್ಟು ಅಂಕಗಳು (ಒಟ್ಟು: 240 CIE + 160 SEE = 400)</td><td style="text-align:right">160</td></tr>
+      </tbody></table>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">17</span>
+    </section>
+<section class="pg rp" data-chap="ಸುರಕ್ಷತೆ &amp; ದಾಖಲೆ">
+      <div class="rh"><span>21. ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು</span><span>2026-27</span></div>
+      <h2>21. ಕೈಗಾರಿಕಾ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು</h2>
+      <div class="warn">ಕಡ್ಡಾಯ ಸುರಕ್ಷತಾ ಎಚ್ಚರಿಕೆ: ವಿದ್ಯಾರ್ಥಿಗಳು ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರ ಅಧಿಕೃತ ಅನುಮತಿ (Authorization) ಮತ್ತು ನೇರ ಮೇಲ್ವಿಚಾರಣೆ (Supervision) ಇಲ್ಲದೆ ಯಾವುದೇ ಯಂತ್ರೋಪಕರಣ, ಹೈಡ್ರಾಲಿಕ್ ಲಿಫ್ಟ್, ಪರೀಕ್ಷಾ ಸಾಧನ ಅಥವಾ EV ಹೈ-ವೋಲ್ಟೇಜ್ ವ್ಯವಸ್ಥೆಯನ್ನು ಸ್ವಯಂಪ್ರೇರಿತವಾಗಿ ಚಾಲನೆ ಮಾಡಬಾರದು.</div>
+      <div class="grid2">
+        <div class="card"><h3>1. ವೈಯಕ್ತಿಕ ಸುರಕ್ಷತಾ ಸಲಕರಣೆ </h3><p>ಕಾರ್ಯಾಗಾರ ಅಥವಾ ಉತ್ಪಾದನಾ ಘಟಕವನ್ನು ಪ್ರವೇಶಿಸುವ ಮುನ್ನ ಸಂಸ್ಥೆ ನಿಗದಿಪಡಿಸಿದ ಏಪ್ರನ್/ಓವರ್‌ಆಲ್, ಹೆಲ್ಮೆಟ್ </p></div><div class="card"><h3>2. ಸುರಕ್ಷತಾ ಶೂಗಳು </h3><p>ಭಾರವಾದ ಎಂಜಿನ್ ಭಾಗಗಳು, ಉಪಕರಣಗಳು ಬೀಳುವುದರಿಂದ ಮತ್ತು ಜಾರುವ ಎಣ್ಣೆ/ಗ್ರೀಸ್ ನೆಲದಿಂದ ಪಾದಗಳನ್ನು ರಕ್ಷಿಸಲು </p></div><div class="card"><h3>3. ಕೈಗವಸುಗಳು </h3><p>ತೀಕ್ಷ್ಣ ಲೋಹದ ಅಂಚುಗಳು, ಬಿಸಿ ಎಂಜಿನ್ ಭಾಗಗಳು, ರಾಸಾಯನಿಕಗಳು, ಕೂಲಂಟ್ ಮತ್ತು ಆಯಿಲ್ ನಿರ್ವಹಿಸುವಾಗ ಸೂಕ್ತ ನೈ</p></div><div class="card"><h3>4. ಕಣ್ಣಿನ ರಕ್ಷಣೆ </h3><p>ಗ್ರೈಂಡಿಂಗ್, ಕಂಪ್ರೆಸ್ಡ್ ಏರ್ ಬಳಕೆ, ಚಿಪ್ಪಿಂಗ್, ಬ್ಯಾಟರಿ ಆಸಿಡ್ ನಿರ್ವಹಣೆ ಅಥವಾ ವಾಹನದ ಕೆಳಗೆ ಕೆಲಸ ಮಾಡುವಾ</p></div><div class="card"><h3>5. ಬೆಂಕಿ ಸುರಕ್ಷತೆ </h3><p>ಪೆಟ್ರೋಲ್, ಡೀಸೆಲ್, ಥಿನ್ನರ್ ಮತ್ತು ಸಾಲೆಂಟ್‌ಗಳ ಬಳಿ ಬೆಂಕಿಕಡ್ಡಿ, ಲೈಟರ್ ಅಥವಾ ಸ್ಪಾರ್ಕ್ ಬರುವ ಕೆಲಸ ಮಾಡಬಾರ</p></div><div class="card"><h3>6. ವಿದ್ಯುತ್ ಸುರಕ್ಷತೆ </h3><p>ತೆರೆದ ವೈರ್‌ಗಳು, ಹಾನಿಗೊಳಗಾದ ಕೇಬಲ್‌ಗಳು ಅಥವಾ ಒದ್ದೆ ಕೈಗಳಿಂದ ವಿದ್ಯುತ್ ಸ್ವಿಚ್‌ಗಳನ್ನು ಮುಟ್ಟಬಾರದು. ವಾಹನ</p></div><div class="card"><h3>7. ಬ್ಯಾಟರಿ ನಿರ್ವಹಣೆ </h3><p>ಲೆಡ್-ಆಸಿಡ್ ಬ್ಯಾಟರಿಗಳಿಂದ ಹೈಡ್ರೋಜನ್ ಅನಿಲ ಹೊರಬರುವುದರಿಂದ ಸ್ಪಾರ್ಕ್ ತಪ್ಪಿಸಬೇಕು. ಬ್ಯಾಟರಿ ತೆಗೆಯುವಾಗ ಮೊದ</p></div><div class="card"><h3>8. ವಾಹನ ಎತ್ತುವ ಉಪಕರಣಗಳು </h3><p>ಜ್ಯಾಕ್ ಮೂಲಕ ವಾಹನ ಎತ್ತಿದ ನಂತರ ಕಡ್ಡಾಯವಾಗಿ ಜ್ಯಾಕ್ ಸ್ಟ್ಯಾಂಡ್‌ಗಳು (Jack Stands) ಮತ್ತು ವೀಲ್ ಚಾಕ್ಸ್ (W</p></div>
+      </div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">18</span>
+    </section>
+<section class="pg lp" data-chap="ಸುರಕ್ಷತೆ &amp; ದಾಖಲೆ">
+      <div class="rh"><span>18. Daily Log Book (Format-4)</span><span>2026-27</span></div>
+      <h2>18. Daily Log Book ಬರೆಯುವ ವಿಧಾನ (A4 Hardbound)</h2>
+      <ol class="steps"><li>ಲಾಗ್ ಪುಸ್ತಕದಲ್ಲಿ ಕೇವಲ &quot;ಸರ್ವಿಸಿಂಗ್ ಮಾಡಲಾಯಿತು&quot; ಎಂದು ಒಂದು ಸಾಲಿನಲ್ಲಿ ಬರೆಯಬೇಡಿ; ಯಾವ ವಾಹನ/ಘಟಕ, ಯಾವ ಉಪಕರಣ ಬಳಸಲಾಯಿತು ಮತ್ತು ಯಾವ ಅಳತೆ ಕಂಡುಬಂತು ಎಂಬುದನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯಿರಿ.</li><li>ಸಾದ್ಯವಾದಷ್ಟು ಅಗತ್ಯ ಸ್ಥಳಗಳಲ್ಲಿ ಬಿಡಿಭಾಗಗಳ ಚಿಕ್ಕ ಕೈ-ರೇಖಾಚಿತ್ರಗಳು (Hand-drawn Sketches), ಸರ್ಕ್ಯೂಟ್ ಬ್ಲಾಕ್‌ಗಳು ಅಥವಾ ಟಾರ್ಕ್ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ.</li><li>ಪ್ರತಿದಿನ ಅಥವಾ ಕನಿಷ್ಠ ವಾರಾಂತ್ಯದಲ್ಲಿ ಕೈಗಾರಿಕಾ ಮೇಲ್ವಿಚಾರಕರಿಂದ Remarks ಮತ್ತು Signature ಪಡೆಯುವುದು ಕಡ್ಡಾಯ.</li><li>ರಜೆ ಪಡೆದ ದಿನದಂದು ಲಾಗ್ ಪುಸ್ತಕದಲ್ಲಿ &quot;Sanctioned Leave (Prior permission obtained &amp; informed to Cohort Owner)&quot; ಎಂದು ನಮೂದಿಸಿ.</li></ol>
+      <div class="card c2" style="margin-top:10px">
+        <h3>ಮಾದರಿ ನಮೂದು (Day-24 (ವಾರ 5 – ಗುರುವಾರ) · 14/02/2026)</h3>
+        <p><strong>ವಿಭಾಗ:</strong> ಪಿರಿಯಾಡಿಕ್ ಸರ್ವಿಸ್ ಮತ್ತು ಬ್ರೇಕ್ ವಿಭಾಗ | <strong>ಸಮಯ:</strong> 09:00 AM – 05:30 PM</p>
+        <p style="background:#fcfaf4;padding:8px;border:1px solid #e4dccb;border-radius:6px;margin-top:6px">1) ಬೆಳಗ್ಗೆ ಸುರಕ್ಷತಾ ಶೂ ಮತ್ತು ಗ್ಲೌಸ್ ಧರಿಸಿ ಟೂ-ಪೋಸ್ಟ್ ಲಿಫ್ಟ್ ಸೇಫ್ಟಿ ಲಾಕ್ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಭಾಗವಹಿಸಲಾಯಿತು. · 2) ಹ್ಯಾಚ್‌ಬ್ಯಾಕ್ ವಾಹನದ ಮುಂಭಾಗದ ಚಕ್ರಗಳನ್ನು ತೆಗೆದು ಮೈಕ್ರೋಮೀಟರ್‌ನಿಂದ ಬ್ರೇಕ್ ಡಿಸ್ಕ್ ದಪ್ಪ (21.1 mm) ಮತ್ತು ಡಯಲ್ ಗೇಜ್‌ನಿಂದ ರನ್-ಔಟ್ (0.04 mm) ಅಳೆಯಲಾಯಿತು.</p>
+      </div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">19</span>
+    </section>
+<section class="pg rp" data-chap="ನಮೂನೆಗಳು">
+      <div class="rh"><span>22–23. ಅಗತ್ಯ ದಾಖಲೆಗಳು &amp; ನಮೂನೆಗಳು</span><span>2026-27</span></div>
+      <h2>22–23. ವಿದ್ಯಾರ್ಥಿ ದಾಖಲೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ನಮೂನೆಗಳು (1–4)</h2>
+      <ol class="steps">
+        <li><strong>FORMAT-1 (Student Internship Application):</strong> ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು, ಇಮೇಲ್, ಮೊಬೈಲ್, ಕಾಲೇಜು, ವಿಭಾಗ, ವಿಶೇಷತಾ ಪಥ, CGPA, 3 ಆದ್ಯತಾ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಸಹಿ (TPO ಗೆ ಸಲ್ಲಿಸತಕ್ಕದ್ದು).</li>
+        <li><strong>FORMAT-2 (Request Letter to Industry):</strong> 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ವಿದ್ಯಾರ್ಥಿಗೆ 16 ವಾರಗಳ (640 ಗಂಟೆ) ಆನ್-ದಿ-ಜಾಬ್ ತರಬೇತಿ ನೀಡಲು TPO ಸಹಿ ಸಹಿತ ಕಾಲೇಜಿನ ಕೋರಿಕೆ ಪತ್ರ.</li>
+        <li><strong>FORMAT-3 (Tripartite Agreement):</strong> Part I (ಸಂಪರ್ಕ ವಿವರ, 16 Credits, 40 hrs/week), Part II (Knowledge/Skills ಉದ್ದೇಶ, Job Description) &amp; Part III (7 ದಿನಗಳ ನೋಟಿಸ್ ಷರತ್ತು ಮತ್ತು 3 ಸಹಿಗಳು).</li>
+        <li><strong>FORMAT-4 (Student’s Daily Log Book — A4 Hardbound):</strong> ದಿನ ಸಂಖ್ಯೆ, ದಿನಾಂಕ, ಆಗಮನ/ನಿರ್ಗಮನ ಸಮಯ, ವಿಭಾಗ, ಕೆಲಸ, ಮೇಲ್ವಿಚಾರಕರ ವಿವರ, ಮುಖ್ಯ ಚಟುವಟಿಕೆ/ಸ್ಕೆಚ್ ಮತ್ತು ಸಹಿ.</li>
+      </ol>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">20</span>
+    </section>
+<section class="pg lp" data-chap="ಪಟ್ಟಿ &amp; FAQ">
+      <div class="rh"><span>24. ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ</span><span>2026-27</span></div>
+      <h2>24. ವಿದ್ಯಾರ್ಥಿಗಳ ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ</h2>
+      <div class="grid2">
+        <label class="chk-item"><input type="checkbox" /> <span>1. ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಅರ್ಜಿ (Format-1) ಸಲ್ಲಿಸಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>2. ಕೈಗಾರಿಕಾ ಸಂಸ್ಥೆಯ ಅನುಮತಿ / ದೃಢೀಕರಣ ಪಡೆಯಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>3. ತ್ರಿಪಕ್ಷೀಯ ಒಪ್ಪಂದಕ್ಕೆ (Format-3) ಸಹಿ ಮಾಡಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>4. 16 ವಾರಗಳ (640 ಗಂಟೆಗಳ) ತರಬೇತಿ ಪೂರ್ಣಗೊಂಡಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>5. ದೈನಂದಿನ ಲಾಗ್ ಪುಸ್ತಕಕ್ಕೆ (Daily Log Book) ಸಹಿ ಪಡೆಯಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>6. CIE-I ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣಗೊಂಡಿದೆ (4ನೇ ವಾರ)</span></label><label class="chk-item"><input type="checkbox" /> <span>7. CIE-II ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣಗೊಂಡಿದೆ (8ನೇ ವಾರ)</span></label><label class="chk-item"><input type="checkbox" /> <span>8. CIE-III ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣಗೊಂಡಿದೆ (12ನೇ ವಾರ)</span></label><label class="chk-item"><input type="checkbox" /> <span>9. OJT-1 ವರದಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>10. OJT-2 ವರದಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>11. Use Case-1 ಪೂರ್ಣಗೊಂಡಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>12. Use Case-2 ಪೂರ್ಣಗೊಂಡಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>13. ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಪ್ರಮಾಣಪತ್ರ (Internship Certificate) ಪಡೆಯಲಾಗಿದೆ</span></label><label class="chk-item"><input type="checkbox" /> <span>14. ಸಮಗ್ರ ತರಬೇತಿ ವರದಿ (Comprehensive Report) ಪೂರ್ಣಗೊಂಡಿದೆ</span></label>
+      </div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">21</span>
+    </section>
+<section class="pg rp" data-chap="ಪಟ್ಟಿ &amp; FAQ">
+      <div class="rh"><span>25. FAQ &amp; ಸಮಾರೋಪ</span><span>2026-27</span></div>
+      <h2>25. ವಿದ್ಯಾರ್ಥಿಗಳ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೋತ್ತರಗಳು</h2>
+      <ol class="steps">
+        <li><strong>1. 6ನೇ ಸೆಮಿಸ್ಟರ್ ಡಿಪ್ಲೊಮಾ ಆಟೋಮೊಬೈಲ್ ಎಂಜಿನಿಯರಿಂಗ್ ಇಂಟರ್ನ್‌ಶಿಪ್ ಎಷ್ಟು ವಾರಗಳು ಮತ್ತು ಎಷ್ಟು ಗಂಟೆಗಳ ಕಾಲ ಇರುತ್ತದೆ?</strong> ಅಧಿಕೃತ DTE ನಿಯಮದಂತೆ ಕೈಗಾರಿಕಾ ತರಬೇತಿಯು ಒಟ್ಟು 16 ವಾರಗಳ (ವಾರಕ್ಕೆ 40 ಗಂಟೆಗಳಂತೆ ಒಟ್ಟು 640 ಗಂಟೆಗಳು) ಅವಧಿಯದ್ದಾಗಿದೆ. ಇದು 16 ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಹೊಂದಿರುತ್ತದೆ.</li><li><strong>2. 5ನೇ ಸೆಮಿಸ್ಟರ್ ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಮತ್ತು 6ನೇ ಸೆಮಿಸ್ಟರ್ ಇಂಟರ್ನ್‌ಶಿಪ್ ನಡುವಿನ ಸಂಬಂಧವೇನು?</strong> 5ನೇ ಸೆಮಿಸ್ಟರ್‌ನಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಗಳು ತಮ್ಮ ಆಸಕ್ತಿಯ ವಿಶೇಷತಾ ಪಥದಲ್ಲಿ (Specialization Pathway) ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಮಾದರಿಯಲ್ಲಿ ತರಬೇತಿ ಪಡೆಯುತ್ತಾರೆ. ಅದೇ ತಾಂತ್ರಿಕ ಹಿನ್ನೆಲೆಯೊಂದಿಗೆ 6ನೇ ಸೆಮಿಸ್ಟರ್‌ನಲ್ಲಿ 16 ವಾರಗಳ ಕೈಗಾರಿಕಾ ತರಬೇತಿ (ಅಥವಾ ಪ್ರಾಜೆಕ್ಟ್ ವರ್ಕ್) ಕೈಗೊಳ್ಳುತ್ತಾರೆ.</li><li><strong>3. ಇಂಟರ್ನ್‌ಶಿಪ್‌ನಲ್ಲಿ 100% ಹಾಜರಾತಿ ಕಡ್ಡಾಯವೇ? ಅನಾರೋಗ್ಯ ಅಥವಾ ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ರಜೆ ಪಡೆಯಬಹುದೇ?</strong> ಹೌದು, 100% ಹಾಜರಾತಿ ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತದೆ. ಅನಿವಾರ್ಯ ಸಂದರ್ಭಗಳಲ್ಲಿ ಕೈಗಾರಿಕಾ ತರಬೇತಿ ಮೇಲ್ವಿಚಾರಕರಿಂದ (Training Supervisor) ಮುಂಚಿತವಾಗಿ ಅನುಮತಿ ಪಡೆದು ಕಂಪನಿಯ ರಜೆ ನಿಯಮಗಳ ಮಿತಿಯೊಳಗೆ ರಜೆ ಪಡೆಯಬಹುದು. ಮಂಜೂರಾದ ರಜೆಯ ವಿವರವನ್ನು ತಪ್ಪದೇ ಕಾಲೇಜಿನ Cohort Owner ಅವರಿಗೆ ವರದಿ ಮಾಡಬೇಕು.</li><li><strong>4. ನಾನು CIE-I ಅಥವಾ CIE-II ಹಾಜರಾಗದಿದ್ದರೆ ನೇರವಾಗಿ SEE ಪರೀಕ್ಷೆ ಬರೆಯಬಹುದೇ?</strong> ಇಲ್ಲ. DTE ನಿಯಮದಂತೆ CIE-II ಗೆ ಮುನ್ನ CIE-I ಮತ್ತು CIE-III ಗೆ ಮುನ್ನ CIE-II ಪೂರ್ಣಗೊಳಿಸುವುದು ಕಡ್ಡಾಯ. ಪೂರ್ವಭಾವಿ CIE ಹಂತಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸದ ವಿದ್ಯಾರ್ಥಿಗಳು SEE ಪರೀಕ್ಷೆಗೆ ಅರ್ಹರಾಗಿರುವುದಿಲ್ಲ.</li>
+      </ol>
+      <div class="card" style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fcfaf4">
+        <div>
+          <strong>ಯಶಸ್ವಿ 16 ವಾರಗಳ ತರಬೇತಿಗೆ ಶುಭಾಶಯಗಳು!</strong>
+          <p style="margin:2px 0 0">ಸಿದ್ಧಪಡಿಸಿದವರು: <strong>ASHOK M.G.</strong> · Govt. Polytechnic, Sunkadakatte, Honnali (2026-27)</p>
+        </div>
+        <button type="button" class="cov-open" style="background:#0f294a;color:#fff" onclick="go(0)">ಮುಖಪುಟ (#0)</button>
+      </div>
+      <span class="prep">Prepared by Ashok M.G.</span><span class="pno">22</span>
+    </section></div></div>
+<nav class="nav">
+  <button type="button" onclick="step(-1)">◀ ಹಿಂದೆ</button>
+  <span id="lbl">0 / 22</span>
+  <button type="button" onclick="step(1)">ಮುಂದೆ ▶</button>
+</nav>
+<script>
+const pgs=[...document.querySelectorAll('.pg')],N=pgs.length;
+let cur=Math.max(0,Math.min(N-1,parseInt((location.hash||'').slice(1))||0));
+function fit(){
+  const b=document.getElementById('book');
+  if(innerWidth<900){b.style.transform='none';return;}
+  const aw=innerWidth-60,ah=innerHeight-76,sw=cur===0?760:1520,sc=Math.min(aw/sw,ah/920);
+  b.classList.toggle('open',cur>0);
+  b.style.transform='scale('+sc+')';
+}
+function render(){
+  const mob=innerWidth<900;
+  pgs.forEach(p=>p.classList.remove('active'));
+  if(mob||cur===0){pgs[cur].classList.add('active');}
+  else{const l=cur%2===1?cur:cur-1;pgs[l].classList.add('active');if(pgs[l+1])pgs[l+1].classList.add('active');}
+  document.getElementById('lbl').textContent=cur+' / '+(N-1);
+  history.replaceState(null,'','#'+cur);
+  fit();
+}
+function go(n){cur=Math.max(0,Math.min(N-1,n));render();}
+function step(d){
+  if(innerWidth<900){go(cur+d);}
+  else if(cur===0&&d>0){go(1);}
+  else if(cur<=2&&d<0){go(0);}
+  else{const l=cur%2===1?cur:cur-1;go(l+d*2);}
+}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')step(1);if(e.key==='ArrowLeft')step(-1);});
+addEventListener('resize',render);render();
+</script>
+</body>
+</html>
